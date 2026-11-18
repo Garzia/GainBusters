@@ -14,9 +14,10 @@ import {
   calculateInvestedCapital,
   calculateFinancialMetrics,
   calculateTransactionTableTotals,
+  calculatePortfolioPerformance,
   cleanFloatNoise
 } from '../utils/finance';
-import { Transaction, TransactionType, Currency } from '../types';
+import { Transaction, TransactionType, Currency, OtherCost } from '../types';
 
 console.log('--- Esecuzione Test Suite Coerenza Finanziaria GainBusters ---');
 
@@ -511,6 +512,251 @@ assert.strictEqual(periodRes.commissions, 3, 'Commissioni periodo H2: 3 EUR');
 assert.strictEqual(periodRes.startBalance, 1000, 'Saldo iniziale periodo: 1000 EUR');
 assert.strictEqual(periodRes.endBalance, 2250, 'Saldo finale periodo: 2250 EUR');
 console.log('✓ Quote, prezzo unitario, commissioni incluse/escluse e metriche di periodo validate con successo');
+
+// 11. VERIFICA COERENZA TWRR, MWRR E GUADAGNO NETTO SENZA DOPPIO CONTEGGIO COSTI
+console.log('\n11. Verifica TWRR, MWRR e Guadagno Netto: coerenza convenzione costi (nessun doppio conteggio)...');
+{
+  const txsPerf: Transaction[] = [
+    {
+      id: 'tx-perf-buy-1',
+      portfolioId: 'port-perf',
+      date: '2025-01-01T10:00:00Z',
+      type: TransactionType.BUY,
+      symbol: 'VWCE',
+      qty: 10,
+      price: 100, // 1000 EUR
+      commission: 10, // 10 EUR commissione acquisto
+      currency: 'EUR',
+      commissionCurrency: 'EUR',
+      notes: ''
+    }
+  ];
+  const costsPerf: OtherCost[] = [
+    {
+      id: 'cost-perf-1',
+      portfolioId: 'port-perf',
+      date: '2025-07-02',
+      amount: 5, // 5 EUR bollo/costo extra a metà anno
+      currency: 'EUR',
+      type: 'bollo',
+      notes: 'Bollo semestrale'
+    }
+  ];
+
+  // Simulazione timeline esattamente come getTimelineBalances() in App.tsx:
+  // Day 0 (2025-01-01): valore lordo = 1000, comm = 10 -> currentValue = 990
+  // Day 1 (2025-07-02): valore lordo = 1050, comm = 10, otherCost = 5 (tot 15) -> currentValue = 1035
+  // Day 2 (2026-01-01, esattamente 365 giorni dopo): valore lordo = 1100, tot costi = 15 -> currentValue = 1085
+  const balancesWithCosts = [
+    { date: '2025-01-01', investedNominal: 1000, investedWithCommissions: 1010, currentValue: 990, grossValue: 1000, realValueAdjusted: 990 },
+    { date: '2025-07-02', investedNominal: 1000, investedWithCommissions: 1015, currentValue: 1035, grossValue: 1050, realValueAdjusted: 1035 },
+    { date: '2026-01-01', investedNominal: 1000, investedWithCommissions: 1015, currentValue: 1085, grossValue: 1100, realValueAdjusted: 1085 }
+  ];
+
+  // Stessa timeline senza campo esplicito grossValue (verifica fallback retrocompatibile)
+  const balancesFallback = balancesWithCosts.map(({ grossValue, ...rest }) => rest);
+
+  const perfIncl = calculatePortfolioPerformance(
+    balancesWithCosts,
+    txsPerf,
+    ['port-perf'],
+    costsPerf,
+    true,
+    'EUR',
+    convertIdentity
+  );
+  const perfInclFallback = calculatePortfolioPerformance(
+    balancesFallback,
+    txsPerf,
+    ['port-perf'],
+    costsPerf,
+    true,
+    'EUR',
+    convertIdentity
+  );
+
+  // Guadagno netto in EUR deve rimanere 1100 - 1000 - 10 - 5 = +85.00 EUR
+  assert.strictEqual(perfIncl.periodNetGain, 85, `Guadagno netto atteso +85 EUR, ottenuto ${perfIncl.periodNetGain}`);
+  assert.strictEqual(perfIncl.periodCommissions, 15, 'Commissioni + altri costi devono essere 15 EUR');
+  assert.strictEqual(perfIncl.periodFinalValue, 1085, 'Valore finale al netto dei costi atteso 1085 EUR');
+
+  // TWRR atteso (ogni costo incide UNA sola volta):
+  // Day 0: 1000 / 1010
+  // Day 1: 1050 / (1000 + 5) = 1050 / 1005
+  // Day 2: 1100 / 1050
+  // Prodotto = (1000/1010) * (1050/1005) * (1100/1050) = 1100 / (1010 * 1.005) ≈ 1.083690 -> +8.369%
+  const expectedTwrr = ((1000 / 1010) * (1050 / 1005) * (1100 / 1050) - 1) * 100;
+  assert(
+    Math.abs(perfIncl.twrrPercentage - expectedTwrr) < 0.01,
+    `TWRR (costi inclusi) atteso ~${expectedTwrr.toFixed(4)}%, ottenuto ${perfIncl.twrrPercentage.toFixed(4)}%`
+  );
+  assert(
+    Math.abs(perfInclFallback.twrrPercentage - expectedTwrr) < 0.01,
+    'TWRR fallback senza grossValue deve coincidere esattamente'
+  );
+
+  // MWRR atteso: -1010 * (1+r)^(365/365.25) - 5 * (1+r)^(183/365.25) + 1100 = 0 -> ~8.39% (NON ~7.4% da doppio conteggio!)
+  const daysTotal = 365;
+  const years0 = daysTotal / 365.25;
+  const years1 = 183 / 365.25;
+  const rPeriod = perfIncl.mwrrAnnualized / 100;
+  const irrResidual = 1100 - 1010 * Math.pow(1 + rPeriod, years0) - 5 * Math.pow(1 + rPeriod, years1);
+  assert(Math.abs(irrResidual) < 0.05, `Equazione IRR deve chiudere a ~0 con costi contati una sola volta (residuo: ${irrResidual})`);
+  assert(
+    Math.abs(perfInclFallback.mwrrAnnualized - perfIncl.mwrrAnnualized) < 0.001,
+    'MWRR fallback senza grossValue deve coincidere esattamente'
+  );
+
+  // Verifica modalità ESCLUDI COSTI (includeCommissions = false)
+  const balancesExcl = [
+    { date: '2025-01-01', investedNominal: 1000, investedWithCommissions: 1000, currentValue: 1000, grossValue: 1000, realValueAdjusted: 1000 },
+    { date: '2025-07-02', investedNominal: 1000, investedWithCommissions: 1000, currentValue: 1050, grossValue: 1050, realValueAdjusted: 1050 },
+    { date: '2026-01-01', investedNominal: 1000, investedWithCommissions: 1000, currentValue: 1100, grossValue: 1100, realValueAdjusted: 1100 }
+  ];
+  const perfExcl = calculatePortfolioPerformance(
+    balancesExcl,
+    txsPerf,
+    ['port-perf'],
+    costsPerf,
+    false,
+    'EUR',
+    convertIdentity
+  );
+  assert.strictEqual(perfExcl.periodNetGain, 100, 'Guadagno netto senza costi deve essere +100 EUR');
+  assert(Math.abs(perfExcl.twrrPercentage - 10) < 0.01, `TWRR senza costi deve essere +10.00%, ottenuto ${perfExcl.twrrPercentage.toFixed(4)}%`);
+  assert(Math.abs(perfExcl.mwrrPeriod - 10) < 0.01, `MWRR di periodo senza costi deve essere +10.00%, ottenuto ${perfExcl.mwrrPeriod.toFixed(4)}%`);
+
+  // Verifica sottoperiodo (2025-07-02 -> 2026-01-01):
+  // I 10 EUR di commissione del 2025-01-01 sono già riflessi nello start, nel sottoperiodo incide solo il bollo da 5 EUR
+  const subPerf = calculatePortfolioPerformance(
+    balancesWithCosts,
+    txsPerf,
+    ['port-perf'],
+    costsPerf,
+    true,
+    'EUR',
+    convertIdentity,
+    '2025-07-02',
+    '2026-01-01'
+  );
+  // Guadagno sottoperiodo: (1085 - 990) - 0 = +95 EUR (100 di crescita mercato - 5 di bollo)
+  assert.strictEqual(subPerf.periodNetGain, 95, `Guadagno netto sottoperiodo atteso +95 EUR, ottenuto ${subPerf.periodNetGain}`);
+  const expectedSubTwrr = ((1050 / 1005) * (1100 / 1050) - 1) * 100;
+  assert(
+    Math.abs(subPerf.twrrPercentage - expectedSubTwrr) < 0.01,
+    `TWRR sottoperiodo atteso ~${expectedSubTwrr.toFixed(4)}%, ottenuto ${subPerf.twrrPercentage.toFixed(4)}%`
+  );
+
+  // Verifica vendita totale con commissioni sia in acquisto sia in vendita (dayValue finale = 0)
+  const fullSellTxs: Transaction[] = [
+    {
+      id: 'tx-fs-buy',
+      portfolioId: 'port-fs',
+      date: '2025-01-01T10:00:00Z',
+      type: TransactionType.BUY,
+      symbol: 'ETF',
+      qty: 10,
+      price: 100, // 1000
+      commission: 10,
+      currency: 'EUR',
+      commissionCurrency: 'EUR',
+      notes: ''
+    },
+    {
+      id: 'tx-fs-sell',
+      portfolioId: 'port-fs',
+      date: '2026-01-01T10:00:00Z',
+      type: TransactionType.SELL,
+      symbol: 'ETF',
+      qty: 10,
+      price: 110, // 1100
+      commission: 10,
+      currency: 'EUR',
+      commissionCurrency: 'EUR',
+      notes: ''
+    }
+  ];
+  const fullSellBalances = [
+    { date: '2025-01-01', investedNominal: 1000, investedWithCommissions: 1010, currentValue: 990, grossValue: 1000, realValueAdjusted: 990 },
+    { date: '2026-01-01', investedNominal: 0, investedWithCommissions: 20, currentValue: -20, grossValue: 0, realValueAdjusted: -20 }
+  ];
+  const fullSellPerf = calculatePortfolioPerformance(
+    fullSellBalances,
+    fullSellTxs,
+    ['port-fs'],
+    [],
+    true,
+    'EUR',
+    convertIdentity
+  );
+  // Spesi 1010 EUR, incassati 1090 EUR -> guadagno netto +80 EUR, rendimento esatto = 80 / 1010 = 7.92079%
+  assert.strictEqual(fullSellPerf.periodNetGain, 80, `Vendita totale: guadagno netto atteso +80 EUR, ottenuto ${fullSellPerf.periodNetGain}`);
+  const expectedFullSellReturn = (1090 / 1010 - 1) * 100;
+  assert(
+    Math.abs(fullSellPerf.twrrPercentage - expectedFullSellReturn) < 0.01,
+    `Vendita totale TWRR atteso ${expectedFullSellReturn.toFixed(4)}%, ottenuto ${fullSellPerf.twrrPercentage.toFixed(4)}%`
+  );
+  assert(
+    Math.abs(fullSellPerf.mwrrPeriod - expectedFullSellReturn) < 0.01,
+    `Vendita totale MWRR atteso ${expectedFullSellReturn.toFixed(4)}%, ottenuto ${fullSellPerf.mwrrPeriod.toFixed(4)}%`
+  );
+
+  // Verifica portafoglio con costi cumulati storici superiori al valore residuo (currentValue < 0 ma grossValue > 0)
+  const smallResidualTxs: Transaction[] = [
+    {
+      id: 'tx-sr-buy',
+      portfolioId: 'port-sr',
+      date: '2025-01-01T10:00:00Z',
+      type: TransactionType.BUY,
+      symbol: 'ETF',
+      qty: 10,
+      price: 100,
+      commission: 0,
+      currency: 'EUR',
+      notes: ''
+    },
+    {
+      id: 'tx-sr-sell',
+      portfolioId: 'port-sr',
+      date: '2025-06-01T10:00:00Z',
+      type: TransactionType.SELL,
+      symbol: 'ETF',
+      qty: 9.5,
+      price: 100, // 950 venduti -> restano 50 EUR
+      commission: 0,
+      currency: 'EUR',
+      notes: ''
+    }
+  ];
+  const smallResidualCosts: OtherCost[] = [
+    { id: 'c-sr-1', portfolioId: 'port-sr', date: '2025-06-02', amount: 60, currency: 'EUR', type: 'custody', notes: '' }
+  ];
+  const smallResidualBalances = [
+    { date: '2025-01-01', investedNominal: 1000, investedWithCommissions: 1000, currentValue: 1000, grossValue: 1000, realValueAdjusted: 1000 },
+    { date: '2025-06-01', investedNominal: 50, investedWithCommissions: 50, currentValue: 50, grossValue: 50, realValueAdjusted: 50 },
+    { date: '2025-06-02', investedNominal: 50, investedWithCommissions: 110, currentValue: -10, grossValue: 50, realValueAdjusted: -10 },
+    { date: '2026-01-01', investedNominal: 50, investedWithCommissions: 110, currentValue: 40, grossValue: 100, realValueAdjusted: 40 }
+  ];
+  const smallResidualPerf = calculatePortfolioPerformance(
+    smallResidualBalances,
+    smallResidualTxs,
+    ['port-sr'],
+    smallResidualCosts,
+    true,
+    'EUR',
+    convertIdentity
+  );
+  // Il raddoppio da 50 a 100 dopo il 2025-06-02 non deve essere ignorato anche se currentValue era -10!
+  // TWRR = (50 / 110) * (100 / 50) - 1 = 100/110 - 1 = -9.09%
+  const expectedSmallResTwrr = ((50 / (50 + 60)) * (100 / 50) - 1) * 100;
+  assert(
+    Math.abs(smallResidualPerf.twrrPercentage - expectedSmallResTwrr) < 0.01,
+    `TWRR con costi > valore residuo atteso ${expectedSmallResTwrr.toFixed(4)}%, ottenuto ${smallResidualPerf.twrrPercentage.toFixed(4)}%`
+  );
+  assert.strictEqual(smallResidualPerf.periodNetGain, -10, 'Guadagno netto residuo (100 - 50 - 60) = -10 EUR');
+
+  console.log('✓ TWRR, MWRR, Guadagno Netto, switch costi e sottoperiodi verificati senza doppio conteggio');
+}
 
 console.log('\n======================================================');
 console.log(' TUTTI I TEST DELLA SUITE SONO STATI SUPERATI CON SUCCESSO!');

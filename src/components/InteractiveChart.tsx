@@ -15,6 +15,7 @@ export interface DailyBalance {
   investedNominal: number;
   investedWithCommissions: number;
   currentValue: number;
+  grossValue?: number; // Market value before cumulative commissions/otherCosts deduction
   realValueAdjusted: number; // Adjusted for inflation relative to today
   benchmarkValue?: number; // Normalized benchmark starting at same initial portfolio value!
 }

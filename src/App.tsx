@@ -1490,9 +1490,10 @@ export default function App() {
         dayValue += (h.sharesOwned * dailyPriceInDisplay);
       });
 
-      // Accumulate transactions commissions on this day
+      // Accumulate transactions commissions on this day (excluding ASSET fees already reflected in share quantities)
       const txsOnDay = activeTxSorted.filter(t => t.date.split('T')[0] === dateString);
       txsOnDay.forEach((tx) => {
+        if (tx.commissionPaymentMode === 'ASSET') return;
         const commInDisplay = convertValue(tx.commission || 0, tx.commissionCurrency || tx.currency || 'EUR', selectedCurrency, dateString);
         cumulativeCommissions += commInDisplay;
       });
@@ -1597,6 +1598,7 @@ export default function App() {
         investedNominal: dayNetInvested,
         investedWithCommissions: dayNetInvested + (includeCommissions ? (cumulativeCommissions + cumulativeOtherCosts) : 0),
         currentValue: finalDayValue,
+        grossValue: dayValue,
         realValueAdjusted: realValInflatedDiscount,
         benchmarkValue: benchClosingNormalized
       });

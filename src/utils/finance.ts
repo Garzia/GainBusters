@@ -1492,6 +1492,7 @@ export function calculatePortfolioPerformance(
     investedNominal: number;
     investedWithCommissions: number;
     currentValue: number;
+    grossValue?: number;
     realValueAdjusted: number;
   }[],
   allTransactions: Transaction[],
@@ -1539,12 +1540,29 @@ export function calculatePortfolioPerformance(
     return emptyResult;
   }
 
+  const getGrossValue = (b: {
+    grossValue?: number;
+    currentValue: number;
+    investedNominal: number;
+    investedWithCommissions: number;
+  }): number => {
+    if (b.grossValue !== undefined) return b.grossValue;
+    // Recover gross market value when callers pass net-of-cost currentValue
+    const cumulativeCostOffset = includeCommissions
+      ? Math.max(0, (b.investedWithCommissions || 0) - (b.investedNominal || 0))
+      : 0;
+    return b.currentValue + cumulativeCostOffset;
+  };
+
   const firstDate = filteredBalances[0].date;
   const lastDate = filteredBalances[filteredBalances.length - 1].date;
 
   const firstIndexInDaily = dailyBalances.findIndex(b => b.date === firstDate);
-  const periodInitialValue = firstIndexInDaily > 0 ? dailyBalances[firstIndexInDaily - 1].currentValue : 0;
+  const prevBalance = firstIndexInDaily > 0 ? dailyBalances[firstIndexInDaily - 1] : null;
+  const periodInitialValue = prevBalance ? prevBalance.currentValue : 0;
   const periodFinalValue = filteredBalances[filteredBalances.length - 1].currentValue;
+  const grossInitialValue = prevBalance ? getGrossValue(prevBalance) : 0;
+  const grossFinalValue = getGrossValue(filteredBalances[filteredBalances.length - 1]);
 
   const firstMillis = new Date(firstDate + 'T00:00:00Z').getTime();
   const lastMillis = new Date(lastDate + 'T00:00:00Z').getTime();
@@ -1573,12 +1591,14 @@ export function calculatePortfolioPerformance(
   relevantTx.forEach((tx) => {
     const txDateStr = tx.date.split('T')[0];
     const priceInDisplay = convertValue(tx.price, tx.currency || 'EUR', selectedCurrency, txDateStr);
-    const commInDisplay = convertValue(
-      tx.commission || 0,
-      tx.commissionCurrency || tx.currency || 'EUR',
-      selectedCurrency,
-      txDateStr
-    );
+    const commInDisplay = tx.commissionPaymentMode === 'ASSET'
+      ? 0
+      : convertValue(
+          tx.commission || 0,
+          tx.commissionCurrency || tx.currency || 'EUR',
+          selectedCurrency,
+          txDateStr
+        );
     periodTxCommissions += commInDisplay;
 
     if (tx.type === TransactionType.BUY) {
@@ -1654,14 +1674,15 @@ export function calculatePortfolioPerformance(
   });
 
   // 3. Calculate True Daily Time-Weighted Rate of Return (TWRR)
+  // Uses gross market values because commissions/otherCosts are already reflected in cashFlows when includeCommissions=true
   let cumTWRR = 1.0;
   for (let i = 0; i < filteredBalances.length; i++) {
     const currDate = filteredBalances[i].date;
-    const currVal = filteredBalances[i].currentValue;
-    const prevVal = i > 0 ? filteredBalances[i - 1].currentValue : periodInitialValue;
+    const currVal = getGrossValue(filteredBalances[i]);
+    const prevVal = i > 0 ? getGrossValue(filteredBalances[i - 1]) : grossInitialValue;
     const cfToday = dailyCashFlowsMap[currDate] || 0;
 
-    if (i === 0 && periodInitialValue <= 1e-6) {
+    if (i === 0 && grossInitialValue <= 1e-6) {
       // Inception day: starting from zero balance
       if (cfToday > 1e-6) {
         const dayReturn = (currVal - cfToday) / cfToday;
@@ -1690,8 +1711,8 @@ export function calculatePortfolioPerformance(
 
   // 4. Calculate Money-Weighted Rate of Return (MWRR / IRR)
   const solverFlows: { years: number; amount: number }[] = [];
-  if (periodInitialValue > 0) {
-    solverFlows.push({ years: totalYears, amount: -periodInitialValue });
+  if (grossInitialValue > 0) {
+    solverFlows.push({ years: totalYears, amount: -grossInitialValue });
   }
 
   cashFlows.forEach((cf) => {
@@ -1701,50 +1722,57 @@ export function calculatePortfolioPerformance(
   });
 
   const fIrr = (r: number) => {
-    let sum = periodFinalValue;
+    let sum = grossFinalValue;
     for (const flow of solverFlows) {
       sum += flow.amount * Math.pow(1 + r, flow.years);
     }
     return sum;
   };
 
-  let low = -0.999;
-  let high = 5.0;
-  let f_low = fIrr(low);
-  let f_high = fIrr(high);
-
-  if (f_low * f_high > 0) {
-    high = 15.0;
-    f_high = fIrr(high);
-  }
-
   let solvedRate = 0;
-  if (f_low * f_high <= 0) {
-    for (let i = 0; i < 50; i++) {
-      const mid = (low + high) / 2;
-      const f_mid = fIrr(mid);
-      if (Math.abs(f_mid) < 0.0001) {
-        solvedRate = mid;
-        break;
-      }
-      if (f_low * f_mid < 0) {
-        high = mid;
-        f_high = f_mid;
-      } else {
-        low = mid;
-        f_low = f_mid;
-      }
-      solvedRate = mid;
+  if (solverFlows.length > 0 || Math.abs(grossFinalValue) > 1e-6) {
+    let low = -0.999;
+    let high = 5.0;
+    let f_low = fIrr(low);
+    let f_high = fIrr(high);
+
+    if (f_low * f_high > 0) {
+      high = 15.0;
+      f_high = fIrr(high);
     }
-  } else {
-    // Modified Dietz fallback for non-converging or extreme patterns
-    const weightSum = solverFlows.reduce((sum, fl) => sum + (-fl.amount) * (totalYears > 0 ? fl.years / totalYears : 1), 0);
-    const denominator = periodInitialValue + weightSum;
-    const simpleReturn = denominator > 0 ? (periodNetGain / denominator) : 0;
-    if (totalYears >= 1 && 1 + simpleReturn > 0) {
-      solvedRate = Math.pow(1 + simpleReturn, 1 / totalYears) - 1;
+
+    if (f_low * f_high <= 0) {
+      for (let i = 0; i < 50; i++) {
+        const mid = (low + high) / 2;
+        const f_mid = fIrr(mid);
+        if (Math.abs(f_mid) < 0.0001) {
+          solvedRate = mid;
+          break;
+        }
+        if (f_low * f_mid < 0) {
+          high = mid;
+          f_high = f_mid;
+        } else {
+          low = mid;
+          f_low = f_mid;
+        }
+        solvedRate = mid;
+      }
     } else {
-      solvedRate = simpleReturn;
+      // Modified Dietz fallback for non-converging or extreme patterns
+      const cfWeightSum = cashFlows.reduce((sum, cf) => {
+        const cfMillis = new Date(cf.date + 'T00:00:00Z').getTime();
+        const yearsAgo = Math.max(0, (lastMillis - cfMillis) / (1000 * 60 * 60 * 24 * 365.25));
+        const weight = totalYears > 0 ? yearsAgo / totalYears : 1;
+        return sum + cf.amount * weight;
+      }, 0);
+      const denominator = grossInitialValue + cfWeightSum;
+      const simpleReturn = denominator > 0 ? (periodNetGain / denominator) : 0;
+      if (totalYears >= 1 && 1 + simpleReturn > 0) {
+        solvedRate = Math.pow(1 + simpleReturn, 1 / totalYears) - 1;
+      } else {
+        solvedRate = simpleReturn;
+      }
     }
   }
 
@@ -1759,8 +1787,8 @@ export function calculatePortfolioPerformance(
   if (filteredBalances.length >= 3) {
     const dailyReturns: number[] = [];
     for (let i = 1; i < filteredBalances.length; i++) {
-      const prev = filteredBalances[i - 1].currentValue;
-      const curr = filteredBalances[i].currentValue;
+      const prev = getGrossValue(filteredBalances[i - 1]);
+      const curr = getGrossValue(filteredBalances[i]);
       const cf = dailyCashFlowsMap[filteredBalances[i].date] || 0;
       const adjustedPrev = prev + (cf > 0 ? cf : 0);
       if (adjustedPrev > 1e-6) {
