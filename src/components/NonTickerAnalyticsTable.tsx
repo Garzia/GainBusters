@@ -59,8 +59,10 @@ import {
   LanguagePhrases,
   NonTickerCategory,
   NonTickerTablePreferences,
-  NonTickerProject
+  NonTickerProject,
+  CashPot
 } from '../types.ts';
+import { MovementPotResolution } from '../utils/cashAllocation.ts';
 import {
   isFlowInflow,
   isFlowOutflow,
@@ -88,6 +90,8 @@ export interface NonTickerAnalyticsTableProps {
   onSavePreferences?: (prefs: NonTickerTablePreferences) => void;
   getCategoryIcon: (category: NonTickerCategory) => React.ReactNode;
   getMovementTypeName: (typeId: string) => string;
+  cashPots?: CashPot[];
+  movementPotResolutionMap?: Map<string, MovementPotResolution>;
 }
 
 // Elenco delle colonne configurabili
@@ -105,6 +109,7 @@ export type ColumnKey =
   | 'fee'
   | 'source'
   | 'projects'
+  | 'cashPot'
   | 'notes'
   | 'actions';
 
@@ -136,7 +141,9 @@ export const NonTickerAnalyticsTable: React.FC<NonTickerAnalyticsTableProps> = (
   initialPreferences,
   onSavePreferences,
   getCategoryIcon,
-  getMovementTypeName
+  getMovementTypeName,
+  cashPots = [],
+  movementPotResolutionMap
 }) => {
   // 1. Definizioni delle colonne
   const columnDefs: ColumnDef[] = useMemo(
@@ -154,6 +161,7 @@ export const NonTickerAnalyticsTable: React.FC<NonTickerAnalyticsTableProps> = (
       { key: 'fee', label: t.feeColumn || 'Commissioni', sortable: true, defaultVisible: false, align: 'right', numeric: true },
       { key: 'source', label: t.originColumn || 'Provenienza', sortable: true, defaultVisible: true },
       { key: 'projects', label: t.projectsColumn || 'Progetti', sortable: false, defaultVisible: true },
+      { key: 'cashPot', label: t.cashAllocationPotColumn || 'Salvadanaio', sortable: false, defaultVisible: false },
       { key: 'notes', label: t.notesColumn || 'Note / Rif.', sortable: true, defaultVisible: true },
       { key: 'actions', label: t.actionsColumn || 'Azioni', sortable: false, defaultVisible: true, align: 'right' }
     ],
@@ -238,6 +246,7 @@ export const NonTickerAnalyticsTable: React.FC<NonTickerAnalyticsTableProps> = (
   const [internalProjectFilter, setInternalProjectFilter] = useState<string[]>([]);
   const [sourceFilter, setSourceFilter] = useState<'ALL' | 'MANUAL' | 'IMPORTED' | string>('ALL');
   const [flowDirectionFilter, setFlowDirectionFilter] = useState<'ALL' | 'INFLOW' | 'OUTFLOW' | 'RETURN' | 'VALUATION'>('ALL');
+  const [cashPotFilter, setCashPotFilter] = useState<string>('ALL');
 
   // Filtro progetti effettivo (controllato da prop o interno)
   const effectiveProjectFilter = useMemo(() => {
@@ -450,6 +459,22 @@ export const NonTickerAnalyticsTable: React.FC<NonTickerAnalyticsTableProps> = (
         }
       }
 
+      // 8. Filtro Salvadanaio virtuale
+      if (cashPotFilter !== 'ALL') {
+        const res = movementPotResolutionMap?.get(m.id);
+        if (cashPotFilter === 'AMBIGUOUS') {
+          if (!res?.isAmbiguous) return false;
+        } else if (cashPotFilter === 'FREE_CASH') {
+          if ((res && res.allocations.length > 0) || res?.isReinvestedBenefit) return false;
+        } else if (cashPotFilter === 'REINVESTED') {
+          if (!res?.isReinvestedBenefit) return false;
+        } else {
+          const hasManual = m.potAllocations?.some(a => a.potId === cashPotFilter);
+          const hasResolved = res?.allocations.some(a => a.potId === cashPotFilter);
+          if (!hasManual && !hasResolved) return false;
+        }
+      }
+
       return true;
     });
   }, [
@@ -459,6 +484,8 @@ export const NonTickerAnalyticsTable: React.FC<NonTickerAnalyticsTableProps> = (
     dateTo,
     selectedTypes,
     effectiveProjectFilter,
+    cashPotFilter,
+    movementPotResolutionMap,
     flowDirectionFilter,
     sourceFilter,
     searchQuery,
@@ -673,10 +700,11 @@ export const NonTickerAnalyticsTable: React.FC<NonTickerAnalyticsTableProps> = (
       selectedTypes.length > 0 ||
       isEntityFilterActive ||
       effectiveProjectFilter.length > 0 ||
+      cashPotFilter !== 'ALL' ||
       sourceFilter !== 'ALL' ||
       flowDirectionFilter !== 'ALL'
     );
-  }, [searchQuery, dateFrom, dateTo, selectedTypes, selectedEntityFilter, selectedEntityId, effectiveProjectFilter, sourceFilter, flowDirectionFilter]);
+  }, [searchQuery, dateFrom, dateTo, selectedTypes, selectedEntityFilter, selectedEntityId, effectiveProjectFilter, cashPotFilter, sourceFilter, flowDirectionFilter]);
 
   const handleResetAllFilters = () => {
     setSearchQuery('');
@@ -684,6 +712,7 @@ export const NonTickerAnalyticsTable: React.FC<NonTickerAnalyticsTableProps> = (
     setDateTo('');
     setSelectedTypes([]);
     handleUpdateProjectFilter([]);
+    setCashPotFilter('ALL');
     if (selectedEntityId === 'ALL') {
       setSelectedEntityFilter([]);
     }
@@ -1062,6 +1091,32 @@ export const NonTickerAnalyticsTable: React.FC<NonTickerAnalyticsTableProps> = (
             </div>
           )}
 
+          {/* Optional Salvadanaio Filter */}
+          {cashPots && cashPots.length > 0 && (
+            <select
+              value={cashPotFilter}
+              onChange={e => setCashPotFilter(e.target.value)}
+              className={`bg-slate-950/90 border px-3 py-1.5 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500/60 cursor-pointer ${
+                cashPotFilter !== 'ALL'
+                  ? 'border-sky-500/50 text-sky-300'
+                  : 'border-slate-800 text-slate-300'
+              }`}
+              title="Filtra per Salvadanaio virtuale"
+            >
+              <option value="ALL">Tutti i Salvadanai</option>
+              <option value="FREE_CASH">Liquidità libera</option>
+              <option value="AMBIGUOUS">Da ripartire (ambigui)</option>
+              <option value="REINVESTED">Saveback reinvestito</option>
+              {cashPots
+                .filter(p => selectedEntityId === 'ALL' || p.entityId === selectedEntityId)
+                .map(p => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}{p.isArchived ? ' (Arch.)' : ''}
+                  </option>
+                ))}
+            </select>
+          )}
+
           {/* Column Visibility Picker Dropdown */}
           <div className="relative" ref={columnPickerRef}>
             <button
@@ -1405,6 +1460,56 @@ export const NonTickerAnalyticsTable: React.FC<NonTickerAnalyticsTableProps> = (
                         ) : (
                           <span className="text-slate-600">—</span>
                         )}
+                      </td>
+                    )}
+
+                    {/* 13b. Cash Pot / Salvadanaio virtuale */}
+                    {visibleColumns.includes('cashPot') && (
+                      <td className="py-2.5 px-3 whitespace-nowrap">
+                        {(() => {
+                          const res = movementPotResolutionMap?.get(m.id);
+                          if (res?.isReinvestedBenefit) {
+                            return (
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md border bg-violet-500/15 border-violet-500/35 text-violet-300">
+                                Saveback reinvestito
+                              </span>
+                            );
+                          }
+                          if (res?.isAmbiguous) {
+                            return (
+                              <span
+                                className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md border bg-amber-500/15 border-amber-500/35 text-amber-300"
+                                title={res.ambiguityReason}
+                              >
+                                Da ripartire
+                              </span>
+                            );
+                          }
+                          if (res && res.allocations.length > 0) {
+                            return (
+                              <div className="flex flex-wrap gap-1 max-w-[180px]">
+                                {res.allocations.map((a, idx) => {
+                                  const pot = cashPots.find(p => p.id === a.potId);
+                                  return (
+                                    <span
+                                      key={`${a.potId}-${idx}`}
+                                      className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md border font-sans"
+                                      style={{
+                                        backgroundColor: `${pot?.color || '#0ea5e9'}20`,
+                                        borderColor: `${pot?.color || '#0ea5e9'}50`,
+                                        color: pot?.color || '#38bdf8'
+                                      }}
+                                      title={`${a.potName} (${a.source}): ${a.amount >= 0 ? '+' : ''}${a.amount.toFixed(2)}`}
+                                    >
+                                      <span className="truncate max-w-[95px]">{a.potName}</span>
+                                    </span>
+                                  );
+                                })}
+                              </div>
+                            );
+                          }
+                          return <span className="text-slate-600 text-[10px]">Libera</span>;
+                        })()}
                       </td>
                     )}
 

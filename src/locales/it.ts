@@ -937,5 +937,19 @@ GainBusters nasce come un software **100% autogestito (Self-Hosted)**, pensato p
   manualQuoteTitle: 'Inserisci o Modifica Quotazione Manuale',
   quoteDateLabel: 'Data Quotazione',
   quotePriceLabel: 'Prezzo / Quotazione',
-  saveQuoteBtn: 'Salva Quotazione'
+  saveQuoteBtn: 'Salva Quotazione',
+
+  // Virtual Cash Allocation (Salvadanai virtuali)
+  cashAllocationTitle: 'Salvadanai virtuali',
+  cashAllocationManageBtn: 'Gestisci salvadanai',
+  cashAllocationNewPotBtn: 'Nuovo salvadanaio',
+  cashAllocationReallocateBtn: 'Rialloca liquidità',
+  cashAllocationHistoryBtn: 'Storico allocazioni',
+  cashAllocationInitBtn: 'Inizializza salvadanai',
+  cashAllocationActualCash: 'Saldo effettivo',
+  cashAllocationProtectedCash: 'Liquidità protetta',
+  cashAllocationFreeCash: 'Liquidità spendibile',
+  cashAllocationDeficit: 'Da reintegrare',
+  cashAllocationCoverage: 'Copertura riserve',
+  cashAllocationPotColumn: 'Salvadanaio'
 };

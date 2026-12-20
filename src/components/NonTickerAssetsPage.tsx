@@ -67,7 +67,11 @@ import {
   NonTickerCategory,
   Currency,
   NonTickerTablePreferences,
-  NonTickerProject
+  NonTickerProject,
+  CashPot,
+  CashAllocationEvent,
+  MovementPotAllocation,
+  SavebackProgramConfig
 } from '../types.ts';
 import {
   calculateNonTickerMetrics,
@@ -78,6 +82,14 @@ import {
   isFlowInflow,
   isFlowOutflow
 } from '../utils/nonTickerFinance.ts';
+import {
+  calculateEntityCashAllocation,
+  calculateAggregateCashAllocation,
+  isEntityCashAllocationCompatible,
+  validateMovementPotAllocations,
+  getMovementAllocableAmount,
+  MovementPotResolution
+} from '../utils/cashAllocation.ts';
 import { formatDateString } from '../utils.ts';
 import { cleanFloatNoise } from '../utils/finance.ts';
 import { formatCurrency } from '../App.tsx';
@@ -85,6 +97,9 @@ import { ModalPortal } from './ModalPortal.tsx';
 import { QuantityDisplay } from './QuantityDisplay.tsx';
 import { NonTickerImportModal } from './NonTickerImportModal.tsx';
 import { NonTickerAnalyticsTable } from './NonTickerAnalyticsTable.tsx';
+import { CashAllocationSection } from './CashAllocationSection.tsx';
+import { CashAllocationModals, CashModalMode } from './CashAllocationModals.tsx';
+import { SavebackMonitorSection } from './SavebackMonitorSection.tsx';
 
 interface NonTickerAssetsPageProps {
   db: DBState;
@@ -235,6 +250,8 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
     isReinvested: boolean;
     notes: string;
     projectIds: string[];
+    potAllocations: MovementPotAllocation[];
+    potAllocError: string | null;
   }>({
     open: false,
     editId: null,
@@ -252,8 +269,13 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
     netReturn: '',
     isReinvested: true,
     notes: '',
-    projectIds: []
+    projectIds: [],
+    potAllocations: [],
+    potAllocError: null
   });
+
+  // Virtual Cash Allocation modal state
+  const [cashModalMode, setCashModalMode] = useState<CashModalMode>(null);
 
   const [deleteConfirm, setDeleteConfirm] = useState<{
     open: boolean;
@@ -602,6 +624,60 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
     return entities.find(e => e.id === selectedEntityId);
   }, [entities, selectedEntityId]);
 
+  // ================= VIRTUAL CASH ALLOCATION (ADDITIVE, ISOLATED) =================
+  const cashPots = useMemo<CashPot[]>(() => db.cashPots || [], [db.cashPots]);
+  const cashAllocationEvents = useMemo<CashAllocationEvent[]>(
+    () => db.cashAllocationEvents || [],
+    [db.cashAllocationEvents]
+  );
+  const savebackPrograms = useMemo<SavebackProgramConfig[]>(
+    () => db.savebackPrograms || [],
+    [db.savebackPrograms]
+  );
+
+  const currentEntityCashCompatibility = useMemo(() => {
+    if (!currentEntityObj) return { compatible: false as boolean, reason: undefined as string | undefined };
+    const entMovements = movements.filter(m => m.entityId === currentEntityObj.id);
+    return isEntityCashAllocationCompatible(currentEntityObj, entMovements);
+  }, [currentEntityObj, movements]);
+
+  const singleCashSummary = useMemo(() => {
+    if (!currentEntityObj) return null;
+    return calculateEntityCashAllocation(
+      currentEntityObj,
+      movements,
+      cashPots,
+      cashAllocationEvents,
+      movementTypeConfigs,
+      undefined,
+      savebackPrograms
+    );
+  }, [currentEntityObj, movements, cashPots, cashAllocationEvents, movementTypeConfigs, savebackPrograms]);
+
+  const aggregateCashSummary = useMemo(
+    () =>
+      calculateAggregateCashAllocation(
+        entities,
+        movements,
+        cashPots,
+        cashAllocationEvents,
+        movementTypeConfigs,
+        undefined,
+        savebackPrograms
+      ),
+    [entities, movements, cashPots, cashAllocationEvents, movementTypeConfigs, savebackPrograms]
+  );
+
+  const combinedMovementPotResolutionMap = useMemo(() => {
+    const merged = new Map<string, MovementPotResolution>();
+    for (const es of aggregateCashSummary.entities) {
+      es.movementResolutionMap.forEach((val, key) => {
+        merged.set(key, val);
+      });
+    }
+    return merged;
+  }, [aggregateCashSummary]);
+
   // Sorted movement types for dropdowns and manager
   const inflowConfigs = useMemo(() => {
     return movementTypeConfigs
@@ -831,9 +907,11 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
       grossReturn: '',
       taxAmount: '',
       netReturn: '',
-      isReinvested: true,
+      isReinvested: defaultTab === 'RETURN',
       notes: '',
-      projectIds: selectedProjectIds.length > 0 ? [...selectedProjectIds] : []
+      projectIds: selectedProjectIds.length > 0 ? [...selectedProjectIds] : [],
+      potAllocations: [],
+      potAllocError: null
     });
   };
 
@@ -841,6 +919,13 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
     let tab: 'CAPITAL' | 'VALUATION' | 'RETURN' = 'CAPITAL';
     if (m.type === NonTickerMovementType.VALUATION) tab = 'VALUATION';
     else if (m.type === NonTickerMovementType.RETURN) tab = 'RETURN';
+
+    const defaultReinvested =
+      tab === 'RETURN'
+        ? m.isReinvested !== false
+        : m.type === NonTickerMovementType.CASHBACK
+          ? m.isReinvested === true
+          : false;
 
     setMovementForm({
       open: true,
@@ -857,9 +942,11 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
       grossReturn: m.grossReturn !== undefined ? m.grossReturn.toString() : '',
       taxAmount: m.taxAmount !== undefined ? m.taxAmount.toString() : '',
       netReturn: m.netReturn !== undefined ? m.netReturn.toString() : '',
-      isReinvested: m.isReinvested !== false,
+      isReinvested: defaultReinvested,
       notes: m.notes || '',
-      projectIds: m.projectIds ? [...m.projectIds] : []
+      projectIds: m.projectIds ? [...m.projectIds] : [],
+      potAllocations: m.potAllocations ? m.potAllocations.map(a => ({ ...a })) : [],
+      potAllocError: null
     });
   };
 
@@ -937,6 +1024,28 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
         amt = payload.units * payload.unitPrice;
       }
       payload.amount = amt;
+      if (movementType === NonTickerMovementType.CASHBACK) {
+        payload.isReinvested = movementForm.isReinvested;
+      }
+    }
+
+    // Validate optional manual pot allocations (never exceeding allocable amount)
+    const activeAllocRows = (movementForm.potAllocations || []).filter(
+      a => a.potId && ((a.amount !== undefined && Number(a.amount) > 0) || (a.percentage !== undefined && Number(a.percentage) > 0))
+    );
+    if (activeAllocRows.length > 0 && movementForm.tab !== 'VALUATION') {
+      const tempMovement = {
+        id: movementForm.editId || 'temp',
+        ...(payload as NonTickerMovement)
+      };
+      const allocCheck = validateMovementPotAllocations(tempMovement, activeAllocRows, movementTypeConfigs);
+      if (!allocCheck.valid) {
+        setMovementForm(prev => ({ ...prev, potAllocError: allocCheck.error || 'Allocazione non valida.' }));
+        return;
+      }
+      payload.potAllocations = activeAllocRows;
+    } else {
+      payload.potAllocations = undefined;
     }
 
     let updatedMovements: NonTickerMovement[];
@@ -958,7 +1067,7 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
     };
 
     await saveDatabaseState(updatedDb);
-    setMovementForm(prev => ({ ...prev, open: false }));
+    setMovementForm(prev => ({ ...prev, open: false, potAllocError: null }));
   };
 
   const handleRequestDeleteMovement = (m: NonTickerMovement) => {
@@ -974,10 +1083,16 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
     if (deleteConfirm.type === 'entity') {
       const updatedEntities = entities.filter(e => e.id !== deleteConfirm.id);
       const updatedMovements = movements.filter(m => m.entityId !== deleteConfirm.id);
+      const updatedCashPots = cashPots.filter(p => p.entityId !== deleteConfirm.id);
+      const updatedCashEvents = cashAllocationEvents.filter(ev => ev.entityId !== deleteConfirm.id);
+      const updatedSaveback = savebackPrograms.filter(sp => sp.entityId !== deleteConfirm.id);
       const updatedDb: DBState = {
         ...db,
         nonTickerEntities: updatedEntities,
-        nonTickerMovements: updatedMovements
+        nonTickerMovements: updatedMovements,
+        cashPots: updatedCashPots,
+        cashAllocationEvents: updatedCashEvents,
+        savebackPrograms: updatedSaveback
       };
       if (selectedEntityId === deleteConfirm.id) {
         setSelectedEntityId('ALL');
@@ -985,9 +1100,11 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
       await saveDatabaseState(updatedDb);
     } else {
       const updatedMovements = movements.filter(m => m.id !== deleteConfirm.id);
+      const updatedCashEvents = cashAllocationEvents.filter(ev => ev.movementId !== deleteConfirm.id);
       const updatedDb: DBState = {
         ...db,
-        nonTickerMovements: updatedMovements
+        nonTickerMovements: updatedMovements,
+        cashAllocationEvents: updatedCashEvents
       };
       await saveDatabaseState(updatedDb);
     }
@@ -1073,10 +1190,25 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
       setSelectedProjectIds(selectedProjectIds.filter(pid => pid !== id));
     }
 
+    // Unlink deleted project from any cash pots without altering pot balances or events
+    const updatedCashPots = cashPots.map(pot => {
+      const matchProj = pot.projectId === id;
+      const matchRule = pot.autoRules?.projectId === id;
+      if (!matchProj && !matchRule) return pot;
+      return {
+        ...pot,
+        projectId: matchProj ? undefined : pot.projectId,
+        autoRules: matchRule
+          ? { ...pot.autoRules, projectId: undefined }
+          : pot.autoRules
+      };
+    });
+
     const updatedDb: DBState = {
       ...db,
       nonTickerProjects: updatedProjects,
-      nonTickerMovements: updatedMovements
+      nonTickerMovements: updatedMovements,
+      cashPots: updatedCashPots
     };
     await saveDatabaseState(updatedDb);
     if (editingProjectId === id) {
@@ -1317,6 +1449,37 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
             <span>{t.importMovementsBtn || 'Importa'}</span>
           </button>
 
+          {(() => {
+            const firstCompatible =
+              currentEntityObj && (currentEntityCashCompatibility.compatible || currentEntityObj.virtualCashConfig?.enabled)
+                ? currentEntityObj
+                : entities.find(e =>
+                    e.virtualCashConfig?.enabled ||
+                    isEntityCashAllocationCompatible(
+                      e,
+                      movements.filter(m => m.entityId === e.id)
+                    ).compatible
+                  );
+            if (!firstCompatible) return null;
+            return (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedEntityId(firstCompatible.id);
+                  setCashModalMode({
+                    type: firstCompatible.virtualCashConfig?.enabled ? 'MANAGE' : 'INIT_WIZARD',
+                    entityId: firstCompatible.id
+                  });
+                }}
+                className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-emerald-300 bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/30 hover:border-emerald-500/50 rounded-xl transition cursor-pointer shadow-sm"
+                title={t.cashAllocationManageBtn || 'Gestisci salvadanai virtuali'}
+              >
+                <PiggyBank className="w-3.5 h-3.5 text-emerald-400" />
+                <span>{t.cashAllocationManageBtn || 'Gestisci salvadanai'}</span>
+              </button>
+            );
+          })()}
+
           <button
             type="button"
             onClick={() => setManageTypesForm({ open: true })}
@@ -1410,7 +1573,22 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
               </div>
 
               {currentEntityObj && (
-                <div className="flex items-center gap-2 self-end sm:self-auto">
+                <div className="flex flex-wrap items-center gap-2 self-end sm:self-auto">
+                  {(currentEntityCashCompatibility.compatible || currentEntityObj.virtualCashConfig?.enabled) && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCashModalMode({
+                          type: currentEntityObj.virtualCashConfig?.enabled ? 'MANAGE' : 'INIT_WIZARD',
+                          entityId: currentEntityObj.id
+                        })
+                      }
+                      className="text-xs text-emerald-300 hover:text-emerald-200 flex items-center gap-1 cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-950/30 hover:bg-emerald-950/50 transition border border-emerald-500/30 font-bold"
+                    >
+                      <PiggyBank className="w-3 h-3 text-emerald-400" />
+                      <span>{t.cashAllocationManageBtn || 'Gestisci salvadanai'}</span>
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleOpenEditEntity(currentEntityObj)}
@@ -1958,6 +2136,37 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
         </div>
       </div>
 
+      {/* ================= VIRTUAL CASH ALLOCATION (SALVADANAI VIRTUALI) ================= */}
+      <CashAllocationSection
+        selectedEntityId={selectedEntityId}
+        entities={entities}
+        movements={movements}
+        projects={projects}
+        cashPots={cashPots}
+        cashAllocationEvents={cashAllocationEvents}
+        movementTypeConfigs={movementTypeConfigs}
+        savebackPrograms={savebackPrograms}
+        singleSummary={singleCashSummary}
+        aggregateSummary={aggregateCashSummary}
+        onOpenModal={setCashModalMode}
+        onSelectEntity={setSelectedEntityId}
+        onEditMovement={handleOpenEditMovement}
+        selectedCurrency={selectedCurrency}
+        t={t}
+        lang={lang}
+      />
+
+      {/* ================= OPTIONAL SAVEBACK / CASHBACK MONITOR (SEPARATED) ================= */}
+      <SavebackMonitorSection
+        db={db}
+        entities={entities}
+        movements={movements}
+        movementTypeConfigs={movementTypeConfigs}
+        selectedEntityId={selectedEntityId}
+        onSaveDb={saveDatabaseState}
+        lang={lang}
+      />
+
       {/* ================= HISTORICAL CAPITAL EVOLUTION CHART & TIMEFRAME SELECTOR ================= */}
       <div className="bg-slate-900/40 border border-slate-800/80 p-5 sm:p-6 rounded-3xl space-y-4 shadow-sm backdrop-blur-md">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/70 pb-3">
@@ -2382,6 +2591,8 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
         onSavePreferences={handleSaveTablePreferences}
         getCategoryIcon={getCategoryIcon}
         getMovementTypeName={getMovementTypeName}
+        cashPots={cashPots}
+        movementPotResolutionMap={combinedMovementPotResolutionMap}
       />
 
       {/* ================= MODAL 1: ADD / EDIT ENTITY (via ModalPortal) ================= */}
@@ -2611,7 +2822,14 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
                   <select
                     required
                     value={movementForm.entityId}
-                    onChange={e => setMovementForm({ ...movementForm, entityId: e.target.value })}
+                    onChange={e =>
+                      setMovementForm({
+                        ...movementForm,
+                        entityId: e.target.value,
+                        potAllocations: [],
+                        potAllocError: null
+                      })
+                    }
                     className="w-full bg-slate-950/80 border border-slate-800 px-3 py-2 rounded-xl text-white focus:outline-none focus:border-emerald-500/60 cursor-pointer"
                   >
                     {entities.map(ent => (
@@ -2757,6 +2975,27 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
                         />
                       </div>
                     </div>
+
+                    {movementForm.type === NonTickerMovementType.CASHBACK && (
+                      <div className="p-3 bg-violet-950/20 border border-violet-500/25 rounded-2xl">
+                        <label className="flex items-start gap-2.5 cursor-pointer text-violet-200">
+                          <input
+                            type="checkbox"
+                            checked={movementForm.isReinvested}
+                            onChange={e =>
+                              setMovementForm({ ...movementForm, isReinvested: e.target.checked })
+                            }
+                            className="w-4 h-4 mt-0.5 rounded border-slate-700 bg-slate-950 accent-violet-500 cursor-pointer"
+                          />
+                          <span className="text-[11px] leading-relaxed">
+                            <strong>Beneficio già reinvestito (non spendibile)</strong>
+                            <span className="block text-violet-300/75">
+                              Se attivo, l'accredito cashback/saveback non aumenta la liquidità libera del conto (es. investito automaticamente in ETF).
+                            </span>
+                          </span>
+                        </label>
+                      </div>
+                    )}
                   </>
                 )}
 
@@ -3014,6 +3253,159 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
                     </button>
                   </div>
                 </div>
+
+                {/* Optional Manual Virtual Cash Pot Split */}
+                {(() => {
+                  const targetEnt = entities.find(ent => ent.id === movementForm.entityId);
+                  if (!targetEnt?.virtualCashConfig?.enabled || movementForm.tab === 'VALUATION') return null;
+                  const dynamicPots = cashPots.filter(
+                    p => p.entityId === targetEnt.id && !p.isArchived && p.type !== 'FIXED_RESERVE'
+                  );
+                  if (dynamicPots.length === 0) return null;
+
+                  const draftMov: NonTickerMovement = {
+                    id: movementForm.editId || 'draft',
+                    entityId: movementForm.entityId,
+                    date: movementForm.date,
+                    type: movementForm.tab === 'RETURN' ? NonTickerMovementType.RETURN : movementForm.type,
+                    amount: parseFloat(movementForm.amount) || 0,
+                    grossReturn: parseFloat(movementForm.grossReturn) || 0,
+                    taxAmount: parseFloat(movementForm.taxAmount) || 0,
+                    netReturn:
+                      movementForm.netReturn !== ''
+                        ? parseFloat(movementForm.netReturn)
+                        : Math.max(0, (parseFloat(movementForm.grossReturn) || 0) - (parseFloat(movementForm.taxAmount) || 0)),
+                    isReinvested: movementForm.isReinvested
+                  };
+                  const allocable = getMovementAllocableAmount(draftMov, movementTypeConfigs);
+                  const liveCheck = validateMovementPotAllocations(
+                    draftMov,
+                    movementForm.potAllocations,
+                    movementTypeConfigs
+                  );
+
+                  return (
+                    <div className="space-y-2 bg-slate-950/60 border border-slate-800/80 p-3.5 rounded-2xl">
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="text-slate-300 font-semibold flex items-center gap-1.5">
+                          <PiggyBank className="w-3.5 h-3.5 text-sky-400" />
+                          <span>Ripartizione salvadanai (opzionale)</span>
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const unused = dynamicPots.find(
+                              p => !movementForm.potAllocations.some(a => a.potId === p.id)
+                            );
+                            if (!unused) return;
+                            setMovementForm(prev => ({
+                              ...prev,
+                              potAllocError: null,
+                              potAllocations: [
+                                ...prev.potAllocations,
+                                { potId: unused.id, amount: undefined, percentage: undefined }
+                              ]
+                            }));
+                          }}
+                          disabled={movementForm.potAllocations.length >= dynamicPots.length}
+                          className="text-[11px] text-sky-400 hover:text-sky-300 font-bold disabled:opacity-40 cursor-pointer"
+                        >
+                          + Aggiungi quota
+                        </button>
+                      </div>
+
+                      {movementForm.potAllocations.length === 0 ? (
+                        <p className="text-[11px] text-slate-500">
+                          Se vuoto, verranno applicate le regole automatiche del conto (rendimenti o progetto univoco) oppure la liquidità libera.
+                        </p>
+                      ) : (
+                        <div className="space-y-2">
+                          {movementForm.potAllocations.map((row, idx) => (
+                            <div key={`${idx}-${row.potId}`} className="flex items-center gap-2">
+                              <select
+                                value={row.potId}
+                                onChange={e => {
+                                  const next = [...movementForm.potAllocations];
+                                  next[idx] = { ...next[idx], potId: e.target.value };
+                                  setMovementForm(prev => ({ ...prev, potAllocations: next, potAllocError: null }));
+                                }}
+                                className="flex-1 bg-slate-900 border border-slate-800 px-2.5 py-1.5 rounded-lg text-xs text-white focus:outline-none focus:border-sky-500/60"
+                              >
+                                {dynamicPots.map(p => (
+                                  <option key={p.id} value={p.id}>
+                                    {p.name}
+                                  </option>
+                                ))}
+                              </select>
+                              <input
+                                type="number"
+                                step="any"
+                                min="0"
+                                placeholder="Importo €"
+                                value={row.amount !== undefined ? row.amount : ''}
+                                onChange={e => {
+                                  const val = e.target.value;
+                                  const next = [...movementForm.potAllocations];
+                                  next[idx] = {
+                                    potId: next[idx].potId,
+                                    amount: val === '' ? undefined : parseFloat(val),
+                                    percentage: undefined
+                                  };
+                                  setMovementForm(prev => ({ ...prev, potAllocations: next, potAllocError: null }));
+                                }}
+                                className="w-24 bg-slate-900 border border-slate-800 px-2 py-1.5 rounded-lg text-xs text-white font-mono focus:outline-none focus:border-sky-500/60"
+                              />
+                              <input
+                                type="number"
+                                step="any"
+                                min="0"
+                                max="100"
+                                placeholder="%"
+                                value={row.percentage !== undefined ? row.percentage : ''}
+                                onChange={e => {
+                                  const val = e.target.value;
+                                  const next = [...movementForm.potAllocations];
+                                  next[idx] = {
+                                    potId: next[idx].potId,
+                                    amount: undefined,
+                                    percentage: val === '' ? undefined : parseFloat(val)
+                                  };
+                                  setMovementForm(prev => ({ ...prev, potAllocations: next, potAllocError: null }));
+                                }}
+                                className="w-16 bg-slate-900 border border-slate-800 px-2 py-1.5 rounded-lg text-xs text-white font-mono focus:outline-none focus:border-sky-500/60"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const next = movementForm.potAllocations.filter((_, i) => i !== idx);
+                                  setMovementForm(prev => ({ ...prev, potAllocations: next, potAllocError: null }));
+                                }}
+                                className="p-1.5 text-slate-500 hover:text-rose-400 cursor-pointer"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+
+                          <div className="flex items-center justify-between text-[10px] font-mono pt-1 border-t border-slate-800/60">
+                            <span className="text-slate-400">
+                              Allocabile: {formatCurrency(allocable, targetEnt.currency || selectedCurrency)}
+                            </span>
+                            <span className={liveCheck.valid ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold'}>
+                              Ripartito: {formatCurrency(liveCheck.totalAllocated, targetEnt.currency || selectedCurrency)}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      {(movementForm.potAllocError || (movementForm.potAllocations.length > 0 && !liveCheck.valid)) && (
+                        <p className="text-[11px] text-rose-400 font-semibold">
+                          {movementForm.potAllocError || liveCheck.error}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 {/* Notes */}
                 <div className="space-y-1.5">
@@ -3729,6 +4121,20 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
           lang={lang}
         />
       )}
+
+      {/* ================= VIRTUAL CASH ALLOCATION MODALS ================= */}
+      <CashAllocationModals
+        mode={cashModalMode}
+        onClose={() => setCashModalMode(null)}
+        db={db}
+        entities={entities}
+        movements={movements}
+        projects={projects}
+        movementTypeConfigs={movementTypeConfigs}
+        savebackPrograms={savebackPrograms}
+        onSaveDb={saveDatabaseState}
+        lang={lang}
+      />
     </div>
   );
 };

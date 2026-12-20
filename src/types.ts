@@ -140,6 +140,100 @@ export type NonTickerCategory =
   | 'PRIVATE_INVESTMENT'
   | 'OTHER';
 
+export type CashPotType = 'FIXED_RESERVE' | 'PROJECT_POT' | 'YIELD_ACCUMULATOR';
+
+export type CashAllocationEventType =
+  | 'INITIAL_ALLOCATION'
+  | 'ALLOCATE'
+  | 'RELEASE'
+  | 'REALLOCATE'
+  | 'MOVEMENT_ALLOCATION'
+  | 'YIELD_ALLOCATION'
+  | 'TARGET_ADJUSTMENT';
+
+export interface CashPotAutoRule {
+  includeReturns?: boolean;
+  projectId?: string;
+  movementTypes?: string[];
+  mode?: 'INFLOW_ONLY' | 'OUTFLOW_ONLY' | 'BOTH';
+}
+
+export interface CashPot {
+  id: string;
+  entityId: string;
+  name: string;
+  description?: string;
+  type: CashPotType;
+  currency: Currency | string;
+  color: string;
+  icon?: string;
+  fixedReserveAmount?: number;
+  targetGoalAmount?: number;
+  targetDate?: string; // YYYY-MM-DD
+  projectId?: string;
+  autoRules?: CashPotAutoRule;
+  priority?: number; // Lower number = higher coverage priority
+  createdAt: string;
+  effectiveDate: string; // YYYY-MM-DD
+  isArchived?: boolean;
+}
+
+export interface CashAllocationEvent {
+  id: string;
+  entityId: string;
+  date: string; // YYYY-MM-DD
+  type: CashAllocationEventType;
+  amount: number; // Always non-negative
+  sourcePotId?: string | 'FREE_CASH';
+  targetPotId?: string | 'FREE_CASH';
+  movementId?: string;
+  movementExternalId?: string;
+  notes?: string;
+  createdAt: string;
+}
+
+export interface MovementPotAllocation {
+  potId: string;
+  amount?: number;
+  percentage?: number;
+}
+
+export interface CashPotEntityConfig {
+  enabled: boolean;
+  effectiveDate: string; // YYYY-MM-DD
+  initializedAt?: string;
+  reconciledBalanceAtInit?: number;
+  autoAllocateYieldsToPotId?: string;
+}
+
+export type SavebackRoundingRule =
+  | 'NONE'
+  | 'FLOOR_CENT'
+  | 'ROUND_CENT'
+  | 'FLOOR_EURO'
+  | 'CEIL_CENT';
+
+export interface SavebackProgramConfig {
+  id: string;
+  entityId: string;
+  name: string;
+  ratePct: number;
+  capPerPeriod: number;
+  periodicity: 'MONTHLY' | 'QUARTERLY' | 'YEARLY';
+  eligibleMovementTypes: string[];
+  rewardMovementTypes?: string[];
+  roundingRule: SavebackRoundingRule;
+  minEligibleSpendPerTx?: number;
+  eligibilityConditionNote?: string;
+  excludedNoteKeywords?: string[];
+  destination: 'REINVESTED_PORTFOLIO' | 'FREE_CASH' | 'POT';
+  destinationPotId?: string;
+  reconciledPortfolioId?: string;
+  activeFrom: string; // YYYY-MM-DD
+  isActive: boolean;
+  createdAt: string;
+}
+
 export interface NonTickerEntity {
   id: string;
   name: string;
@@ -148,6 +242,7 @@ export interface NonTickerEntity {
   identifier?: string;
   notes?: string;
   createdAt: string;
+  virtualCashConfig?: CashPotEntityConfig;
 }
 
 export interface NonTickerMovementTypeConfig {
@@ -184,6 +279,7 @@ export interface NonTickerMovement {
   fee?: number;
   notes?: string;
   projectIds?: string[]; // Transversal classification: links to 0, 1, or multiple NonTickerProject ids
+  potAllocations?: MovementPotAllocation[]; // Optional virtual cash pot allocation split
   externalId?: string;
   importProvider?: string;
   importMetadata?: Record<string, any>;
@@ -225,6 +321,9 @@ export interface DBState {
   nonTickerMovements?: NonTickerMovement[];
   nonTickerMovementTypes?: NonTickerMovementTypeConfig[];
   nonTickerProjects?: NonTickerProject[];
+  cashPots?: CashPot[];
+  cashAllocationEvents?: CashAllocationEvent[];
+  savebackPrograms?: SavebackProgramConfig[];
   priceCache: {
     // Ticker -> Date (YYYY-MM-DD) -> Price
     [ticker: string]: { [date: string]: number };
@@ -1200,6 +1299,20 @@ export interface LanguagePhrases {
   quoteDateLabel?: string;
   quotePriceLabel?: string;
   saveQuoteBtn?: string;
+
+  // Virtual Cash Allocation (Salvadanai virtuali) Keys
+  cashAllocationTitle?: string;
+  cashAllocationManageBtn?: string;
+  cashAllocationNewPotBtn?: string;
+  cashAllocationReallocateBtn?: string;
+  cashAllocationHistoryBtn?: string;
+  cashAllocationInitBtn?: string;
+  cashAllocationActualCash?: string;
+  cashAllocationProtectedCash?: string;
+  cashAllocationFreeCash?: string;
+  cashAllocationDeficit?: string;
+  cashAllocationCoverage?: string;
+  cashAllocationPotColumn?: string;
 }
 
 export interface TranslationDictionary {

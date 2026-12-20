@@ -937,5 +937,19 @@ GainBusters is crafted as a **100% self-hosted, offline-first application** buil
   manualQuoteTitle: 'Manual Quote Entry / Override',
   quoteDateLabel: 'Quote Date',
   quotePriceLabel: 'Price / Quote',
-  saveQuoteBtn: 'Save Quote'
+  saveQuoteBtn: 'Save Quote',
+
+  // Virtual Cash Allocation (Savings Pots)
+  cashAllocationTitle: 'Virtual Savings Pots',
+  cashAllocationManageBtn: 'Manage Pots',
+  cashAllocationNewPotBtn: 'New Pot',
+  cashAllocationReallocateBtn: 'Reallocate Cash',
+  cashAllocationHistoryBtn: 'Allocation History',
+  cashAllocationInitBtn: 'Initialize Pots',
+  cashAllocationActualCash: 'Actual Cash Balance',
+  cashAllocationProtectedCash: 'Protected Cash',
+  cashAllocationFreeCash: 'Spendable Cash',
+  cashAllocationDeficit: 'Shortfall to Cover',
+  cashAllocationCoverage: 'Reserve Coverage',
+  cashAllocationPotColumn: 'Savings Pot'
 };

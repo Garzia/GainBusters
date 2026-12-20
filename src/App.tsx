@@ -145,6 +145,9 @@ const defaultInitialDB: DBState = {
   nonTickerMovements: [],
   nonTickerMovementTypes: [],
   nonTickerProjects: [],
+  cashPots: [],
+  cashAllocationEvents: [],
+  savebackPrograms: [],
   priceCache: {}
 };
 
@@ -214,6 +217,9 @@ export default function App() {
     nonTickerMovements: [],
     nonTickerMovementTypes: [],
     nonTickerProjects: [],
+    cashPots: [],
+    cashAllocationEvents: [],
+    savebackPrograms: [],
     priceCache: {}
   });
 
@@ -920,7 +926,10 @@ export default function App() {
         ...defaultInitialDB,
         ...decryptedDb,
         settings: mergedSettings,
-        nonTickerProjects: Array.isArray(decryptedDb.nonTickerProjects) ? decryptedDb.nonTickerProjects : []
+        nonTickerProjects: Array.isArray(decryptedDb.nonTickerProjects) ? decryptedDb.nonTickerProjects : [],
+        cashPots: Array.isArray(decryptedDb.cashPots) ? decryptedDb.cashPots : [],
+        cashAllocationEvents: Array.isArray(decryptedDb.cashAllocationEvents) ? decryptedDb.cashAllocationEvents : [],
+        savebackPrograms: Array.isArray(decryptedDb.savebackPrograms) ? decryptedDb.savebackPrograms : []
       };
       
       // Purge previous storage caches before switching to new file
@@ -991,7 +1000,10 @@ export default function App() {
         ...defaultInitialDB,
         ...loadedDb,
         settings: mergedSettings,
-        nonTickerProjects: Array.isArray(loadedDb.nonTickerProjects) ? loadedDb.nonTickerProjects : []
+        nonTickerProjects: Array.isArray(loadedDb.nonTickerProjects) ? loadedDb.nonTickerProjects : [],
+        cashPots: Array.isArray(loadedDb.cashPots) ? loadedDb.cashPots : [],
+        cashAllocationEvents: Array.isArray(loadedDb.cashAllocationEvents) ? loadedDb.cashAllocationEvents : [],
+        savebackPrograms: Array.isArray(loadedDb.savebackPrograms) ? loadedDb.savebackPrograms : []
       };
 
       setBrowserPassword(passwordInput);
@@ -1119,6 +1131,9 @@ export default function App() {
           nonTickerMovements: Array.isArray(loadedDb.nonTickerMovements) ? loadedDb.nonTickerMovements : [],
           nonTickerMovementTypes: Array.isArray(loadedDb.nonTickerMovementTypes) ? loadedDb.nonTickerMovementTypes : [],
           nonTickerProjects: Array.isArray(loadedDb.nonTickerProjects) ? loadedDb.nonTickerProjects : [],
+          cashPots: Array.isArray(loadedDb.cashPots) ? loadedDb.cashPots : [],
+          cashAllocationEvents: Array.isArray(loadedDb.cashAllocationEvents) ? loadedDb.cashAllocationEvents : [],
+          savebackPrograms: Array.isArray(loadedDb.savebackPrograms) ? loadedDb.savebackPrograms : [],
           priceCache: (loadedDb.priceCache && typeof loadedDb.priceCache === 'object') ? loadedDb.priceCache : {}
         };
         lastPersistedDbJsonRef.current = JSON.stringify(fullDb);
@@ -3555,6 +3570,9 @@ export default function App() {
       nonTickerMovements: Array.isArray(pendingImport.nonTickerMovements) ? pendingImport.nonTickerMovements : [],
       nonTickerMovementTypes: Array.isArray(pendingImport.nonTickerMovementTypes) ? pendingImport.nonTickerMovementTypes : [],
       nonTickerProjects: Array.isArray(pendingImport.nonTickerProjects) ? pendingImport.nonTickerProjects : [],
+      cashPots: Array.isArray(pendingImport.cashPots) ? pendingImport.cashPots : [],
+      cashAllocationEvents: Array.isArray(pendingImport.cashAllocationEvents) ? pendingImport.cashAllocationEvents : [],
+      savebackPrograms: Array.isArray(pendingImport.savebackPrograms) ? pendingImport.savebackPrograms : [],
       priceCache: (pendingImport.priceCache && typeof pendingImport.priceCache === 'object') ? pendingImport.priceCache : {}
     };
 
@@ -3594,6 +3612,9 @@ export default function App() {
       nonTickerMovements: [...(currentDb.nonTickerMovements || [])],
       nonTickerMovementTypes: [...(currentDb.nonTickerMovementTypes || [])],
       nonTickerProjects: [...(currentDb.nonTickerProjects || [])],
+      cashPots: [...(currentDb.cashPots || [])],
+      cashAllocationEvents: [...(currentDb.cashAllocationEvents || [])],
+      savebackPrograms: [...(currentDb.savebackPrograms || [])],
       priceCache: JSON.parse(JSON.stringify(currentDb.priceCache || {}))
     };
 
@@ -3637,6 +3658,39 @@ export default function App() {
           newDb.nonTickerProjects![existingIdx] = prj;
         } else {
           newDb.nonTickerProjects!.push(prj);
+        }
+      });
+    }
+
+    if (pendingImport.cashPots) {
+      pendingImport.cashPots.forEach((pot: any) => {
+        const existingIdx = (newDb.cashPots || []).findIndex(ex => ex.id === pot.id);
+        if (existingIdx >= 0) {
+          newDb.cashPots![existingIdx] = pot;
+        } else {
+          newDb.cashPots!.push(pot);
+        }
+      });
+    }
+
+    if (pendingImport.cashAllocationEvents) {
+      pendingImport.cashAllocationEvents.forEach((ev: any) => {
+        const existingIdx = (newDb.cashAllocationEvents || []).findIndex(ex => ex.id === ev.id);
+        if (existingIdx >= 0) {
+          newDb.cashAllocationEvents![existingIdx] = ev;
+        } else {
+          newDb.cashAllocationEvents!.push(ev);
+        }
+      });
+    }
+
+    if (pendingImport.savebackPrograms) {
+      pendingImport.savebackPrograms.forEach((sp: any) => {
+        const existingIdx = (newDb.savebackPrograms || []).findIndex(ex => ex.id === sp.id);
+        if (existingIdx >= 0) {
+          newDb.savebackPrograms![existingIdx] = sp;
+        } else {
+          newDb.savebackPrograms!.push(sp);
         }
       });
     }

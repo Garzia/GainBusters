@@ -110,6 +110,9 @@ const initialDB = {
   nonTickerMovements: [],
   nonTickerMovementTypes: [],
   nonTickerProjects: [],
+  cashPots: [],
+  cashAllocationEvents: [],
+  savebackPrograms: [],
   priceCache: {}
 };
 
@@ -148,6 +151,9 @@ function readDB() {
         nonTickerMovements: Array.isArray(data.nonTickerMovements) ? data.nonTickerMovements : [],
         nonTickerMovementTypes: Array.isArray(data.nonTickerMovementTypes) ? data.nonTickerMovementTypes : [],
         nonTickerProjects: Array.isArray(data.nonTickerProjects) ? data.nonTickerProjects : [],
+        cashPots: Array.isArray(data.cashPots) ? data.cashPots : [],
+        cashAllocationEvents: Array.isArray(data.cashAllocationEvents) ? data.cashAllocationEvents : [],
+        savebackPrograms: Array.isArray(data.savebackPrograms) ? data.savebackPrograms : [],
         priceCache: (data.priceCache && typeof data.priceCache === 'object') ? data.priceCache : {}
       };
       memoryDB = result;
@@ -299,6 +305,9 @@ app.post('/api/db', (req, res) => {
     nonTickerMovements: Array.isArray(newDb.nonTickerMovements) ? newDb.nonTickerMovements : (currentDb.nonTickerMovements || []),
     nonTickerMovementTypes: Array.isArray(newDb.nonTickerMovementTypes) ? newDb.nonTickerMovementTypes : (currentDb.nonTickerMovementTypes || []),
     nonTickerProjects: Array.isArray(newDb.nonTickerProjects) ? newDb.nonTickerProjects : (currentDb.nonTickerProjects || []),
+    cashPots: Array.isArray(newDb.cashPots) ? newDb.cashPots : (currentDb.cashPots || []),
+    cashAllocationEvents: Array.isArray(newDb.cashAllocationEvents) ? newDb.cashAllocationEvents : (currentDb.cashAllocationEvents || []),
+    savebackPrograms: Array.isArray(newDb.savebackPrograms) ? newDb.savebackPrograms : (currentDb.savebackPrograms || []),
     priceCache: (newDb.priceCache && typeof newDb.priceCache === 'object') ? newDb.priceCache : (currentDb.priceCache || {})
   };
   writeDB(fullDb);
