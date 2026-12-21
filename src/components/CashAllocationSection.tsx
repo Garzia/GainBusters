@@ -873,7 +873,16 @@ export const CashAllocationSection: React.FC<CashAllocationSectionProps> = ({
         <div className="p-2.5 bg-violet-950/20 border border-violet-500/25 rounded-2xl flex items-center gap-2 text-[11px] text-violet-200">
           <Info className="w-3.5 h-3.5 text-violet-400 shrink-0" />
           <span>
-            Esclusi <strong>{formatCurrency(singleSummary.reconciliation.reinvestedSavebackExcluded, displayCurrency)}</strong> di benefici Saveback/Cashback già reinvestiti (non contabilizzati come liquidità spendibile).
+            {(singleSummary.reconciliation.reinvestedSavebackOffsetAmount || 0) > 0
+              ? (
+                <>
+                  <strong>{formatCurrency(singleSummary.reconciliation.reinvestedSavebackExcluded, displayCurrency)}</strong> di benefici Saveback/Cashback già reinvestiti compensati con <strong>{formatCurrency(singleSummary.reconciliation.reinvestedSavebackOffsetAmount || 0, displayCurrency)}</strong> di acquisti automatici (nessun doppio addebito sul saldo spendibile).
+                </>
+              ) : (
+                <>
+                  Esclusi <strong>{formatCurrency(singleSummary.reconciliation.reinvestedSavebackExcluded, displayCurrency)}</strong> di benefici Saveback/Cashback già reinvestiti (non contabilizzati come liquidità spendibile).
+                </>
+              )}
           </span>
         </div>
       )}

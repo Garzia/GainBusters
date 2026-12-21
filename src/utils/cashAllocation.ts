@@ -55,6 +55,8 @@ export interface ActualCashBalanceResult {
   reconciliationStatus: ReconciliationStatus;
   warningMessage?: string;
   reinvestedSavebackExcluded: number;
+  /** Importo delle uscite INVESTMENT abbinate e compensate 1:1 con benefici Saveback reinvestiti */
+  reinvestedSavebackOffsetAmount?: number;
 }
 
 export interface PotComputedState {
@@ -462,6 +464,41 @@ export function computeActualCashBalance(
       return a.id.localeCompare(b.id);
     });
 
+  const pairedReinvestmentOutflowIds = new Set<string>();
+  let reinvestedSavebackOffsetAmount = 0;
+
+  // Match reinvested Saveback/Cashback inflows to their corresponding automatic INVESTMENT outflows
+  // (e.g. +14.99€ CASHBACK on day 1 and -14.99€ INVESTMENT on day 2) so the pair nets to 0€ instead
+  // of subtracting the purchase twice from spendable cash.
+  const dateToUtcMs = (dStr: string): number => new Date(`${dStr}T00:00:00Z`).getTime();
+  const MAX_REINVEST_LAG_DAYS = 10;
+  for (let i = 0; i < entityMovements.length; i++) {
+    const cb = entityMovements[i];
+    if (!isFlowInflow(cb.type, movementTypeConfigs)) continue;
+    if (!isReinvestedSavebackMovement(cb, savebackPrograms)) continue;
+    const cbAmt = roundMoney(Math.abs(Number(cb.amount) || 0));
+    if (cbAmt <= 0) continue;
+    const cbMs = dateToUtcMs(getStandardDate(cb.date));
+
+    for (let j = i + 1; j < entityMovements.length; j++) {
+      const candidate = entityMovements[j];
+      // Do not pair across a VALUATION snapshot boundary
+      if (candidate.type === NonTickerMovementType.VALUATION) break;
+      const candMs = dateToUtcMs(getStandardDate(candidate.date));
+      const lagDays = (candMs - cbMs) / 86_400_000;
+      if (lagDays > MAX_REINVEST_LAG_DAYS) break;
+      if (pairedReinvestmentOutflowIds.has(candidate.id)) continue;
+      if (candidate.type !== NonTickerMovementType.INVESTMENT) continue;
+      if (!isFlowOutflow(candidate.type, movementTypeConfigs)) continue;
+      const candAmt = roundMoney(Math.abs(Number(candidate.amount) || 0));
+      if (Math.abs(candAmt - cbAmt) <= 0.05) {
+        pairedReinvestmentOutflowIds.add(candidate.id);
+        reinvestedSavebackOffsetAmount = roundMoney(reinvestedSavebackOffsetAmount + candAmt);
+        break;
+      }
+    }
+  }
+
   let flowBasedBalance = 0;
   let actualBalance = 0;
   let lastValuationDate: string | null = null;
@@ -490,6 +527,9 @@ export function computeActualCashBalance(
       flowBasedBalance = roundMoney(flowBasedBalance + amt);
       actualBalance = roundMoney(actualBalance + amt);
     } else if (isOut) {
+      if (pairedReinvestmentOutflowIds.has(m.id)) {
+        continue;
+      }
       const amt = Number(m.amount) || 0;
       flowBasedBalance = roundMoney(flowBasedBalance - amt);
       actualBalance = roundMoney(actualBalance - amt);
@@ -547,7 +587,8 @@ export function computeActualCashBalance(
     isReliable,
     reconciliationStatus,
     warningMessage,
-    reinvestedSavebackExcluded: roundMoney(reinvestedSavebackExcluded)
+    reinvestedSavebackExcluded: roundMoney(reinvestedSavebackExcluded),
+    reinvestedSavebackOffsetAmount: roundMoney(reinvestedSavebackOffsetAmount)
   };
 }
 

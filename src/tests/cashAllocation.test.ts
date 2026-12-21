@@ -1016,6 +1016,63 @@ console.log('\n11. Transizione programmi Saveback consecutivi (activeFrom/active
   assertClose(repTwoPerTx.periods[0].estimatedBenefit, 0.56, '2×28.69€ PER_TX = 0.28 + 0.28 = 0.56€');
 }
 
+// ============================================================================
+// TEST 16: Compensazione entrata Saveback + uscita INVESTMENT automatica (nessun doppio addebito)
+// ============================================================================
+console.log('\n12. Compensazione Saveback CASHBACK + INVESTMENT abbinati nel saldo liquidità');
+{
+  const progReinv: SavebackProgramConfig = {
+    id: 'sb-reinv-pair',
+    entityId: 'ent-tr',
+    name: 'Saveback 1%',
+    ratePct: 1,
+    capPerPeriod: 15,
+    periodicity: 'MONTHLY',
+    eligibleMovementTypes: [NonTickerMovementType.CARD_SPEND],
+    rewardMovementTypes: [NonTickerMovementType.CASHBACK],
+    payoutTiming: 'NEXT_PERIOD',
+    payoutDayStart: 2,
+    roundingRule: 'FLOOR_CENT',
+    destination: 'REINVESTED_PORTFOLIO',
+    activeFrom: '2026-08-01',
+    isActive: true,
+    createdAt: '2026-08-01T00:00:00Z'
+  };
+
+  const movsDoubleEntry: NonTickerMovement[] = [
+    { id: 'd1', entityId: 'ent-tr', date: '2026-08-01', type: NonTickerMovementType.DEPOSIT, amount: 1000 },
+    // Pair 1: +14.99 cashback on 09-01 and -14.99 automatic ETF buy on 09-02
+    { id: 'cb1', entityId: 'ent-tr', date: '2026-09-01', type: NonTickerMovementType.CASHBACK, amount: 14.99 },
+    { id: 'inv1', entityId: 'ent-tr', date: '2026-09-02', type: NonTickerMovementType.INVESTMENT, amount: 14.99, units: 0.640461, unitPrice: 23.405 },
+    // Regular monthly PAC (must NOT be offset)
+    { id: 'pac1', entityId: 'ent-tr', date: '2026-09-16', type: NonTickerMovementType.INVESTMENT, amount: 140, units: 6.029025, unitPrice: 23.221 },
+    // Pair 2: +15.00 cashback on 10-01 and -15.00 automatic ETF buy on 10-02
+    { id: 'cb2', entityId: 'ent-tr', date: '2026-10-01', type: NonTickerMovementType.CASHBACK, amount: 15 },
+    { id: 'inv2', entityId: 'ent-tr', date: '2026-10-02', type: NonTickerMovementType.INVESTMENT, amount: 15, units: 0.087422, unitPrice: 171.58 }
+  ];
+
+  const balPair = computeActualCashBalance('ent-tr', movsDoubleEntry, DEFAULT_NON_TICKER_MOVEMENT_TYPES, '2026-10-31', [progReinv]);
+  assertClose(balPair.actualCashBalance, 860, 'Saldo liquidità non decurtato dai Saveback già abbinati (1000 - 140 = 860€)');
+  assertClose(balPair.flowBasedBalance, 860, 'flowBasedBalance coerente con actualCashBalance (860€)');
+  assertClose(balPair.reinvestedSavebackExcluded, 29.99, 'Saveback reinvestiti tracciati = 29.99€');
+  assertClose(balPair.reinvestedSavebackOffsetAmount ?? 0, 29.99, 'Uscite INVESTMENT compensate = 29.99€');
+  assert(balPair.reconciliationStatus === 'OK' && balPair.isReliable, 'Nessun falso WARNING_UNITS_DETECTED con acquisti ETF');
+
+  // Unpaired cashback (no matching INVESTMENT) must still be excluded without offset
+  const balSingle = computeActualCashBalance(
+    'ent-tr',
+    [
+      { id: 'd1', entityId: 'ent-tr', date: '2026-08-01', type: NonTickerMovementType.DEPOSIT, amount: 1000 },
+      { id: 'cb-only', entityId: 'ent-tr', date: '2026-09-01', type: NonTickerMovementType.CASHBACK, amount: 14.99 }
+    ],
+    DEFAULT_NON_TICKER_MOVEMENT_TYPES,
+    '2026-09-30',
+    [progReinv]
+  );
+  assertClose(balSingle.actualCashBalance, 1000, 'Saveback senza uscita INVESTMENT abbinata escluso dal saldo (1000€)');
+  assertClose(balSingle.reinvestedSavebackOffsetAmount ?? 0, 0, 'Nessuna compensazione senza uscita INVESTMENT abbinata');
+}
+
 console.log(`\n📊 Riepilogo: ${passed} superati, ${failed} falliti.\n`);
 if (failed > 0) {
   process.exit(1);
