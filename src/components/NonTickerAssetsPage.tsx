@@ -88,6 +88,7 @@ import {
   isEntityCashAllocationCompatible,
   validateMovementPotAllocations,
   getMovementAllocableAmount,
+  reorderEntityCashPots,
   MovementPotResolution
 } from '../utils/cashAllocation.ts';
 import { formatDateString } from '../utils.ts';
@@ -677,6 +678,14 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
     }
     return merged;
   }, [aggregateCashSummary]);
+
+  const handleReorderCashPots = async (entityId: string, orderedPotIds: string[]) => {
+    const updatedPots = reorderEntityCashPots(db.cashPots || [], entityId, orderedPotIds);
+    await saveDatabaseState({
+      ...db,
+      cashPots: updatedPots
+    });
+  };
 
   // Sorted movement types for dropdowns and manager
   const inflowConfigs = useMemo(() => {
@@ -2151,6 +2160,7 @@ export const NonTickerAssetsPage: React.FC<NonTickerAssetsPageProps> = ({
         onOpenModal={setCashModalMode}
         onSelectEntity={setSelectedEntityId}
         onEditMovement={handleOpenEditMovement}
+        onReorderPots={handleReorderCashPots}
         selectedCurrency={selectedCurrency}
         t={t}
         lang={lang}

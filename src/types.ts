@@ -173,6 +173,7 @@ export interface CashPot {
   projectId?: string;
   autoRules?: CashPotAutoRule;
   priority?: number; // Lower number = higher coverage priority
+  displayOrder?: number; // Lower number = shown first in UI
   createdAt: string;
   effectiveDate: string; // YYYY-MM-DD
   isArchived?: boolean;
@@ -222,14 +223,21 @@ export interface SavebackProgramConfig {
   periodicity: 'MONTHLY' | 'QUARTERLY' | 'YEARLY';
   eligibleMovementTypes: string[];
   rewardMovementTypes?: string[];
+  rewardNoteKeywords?: string[];
+  payoutTiming?: 'SAME_PERIOD' | 'NEXT_PERIOD';
+  payoutDayStart?: number; // e.g., 2 (first eligible day in next period)
   roundingRule: SavebackRoundingRule;
+  /** Default 'PER_PERIOD': apply rounding/truncation to the period total instead of each single transaction */
+  roundingScope?: 'PER_PERIOD' | 'PER_TX';
   minEligibleSpendPerTx?: number;
   eligibilityConditionNote?: string;
   excludedNoteKeywords?: string[];
   destination: 'REINVESTED_PORTFOLIO' | 'FREE_CASH' | 'POT';
   destinationPotId?: string;
   reconciledPortfolioId?: string;
+  reconciledSymbol?: string;
   activeFrom: string; // YYYY-MM-DD
+  activeTo?: string; // YYYY-MM-DD (inclusive)
   isActive: boolean;
   createdAt: string;
 }

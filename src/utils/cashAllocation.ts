@@ -166,6 +166,54 @@ export function normalizeCashAllocationState(db: DBState): DBState {
 }
 
 /**
+ * Ordina i salvadanai secondo `displayOrder` crescente.
+ * I salvadanai privi di `displayOrder` seguono preservando il loro ordine originale.
+ */
+export function sortCashPots(pots: CashPot[]): CashPot[] {
+  return [...pots].sort((a, b) => {
+    const aHas = a.displayOrder !== undefined && a.displayOrder !== null && !isNaN(Number(a.displayOrder));
+    const bHas = b.displayOrder !== undefined && b.displayOrder !== null && !isNaN(Number(b.displayOrder));
+    if (aHas && bHas) return Number(a.displayOrder) - Number(b.displayOrder);
+    if (aHas) return -1;
+    if (bHas) return 1;
+    return 0;
+  });
+}
+
+/**
+ * Restituisce un nuovo array `cashPots` in cui i salvadanai dell'entità indicata
+ * ricevono un `displayOrder` consecutivo (0, 1, 2, ...) coerente con `orderedPotIds`.
+ * Eventuali salvadanai non presenti in `orderedPotIds` vengono accodati preservando il loro ordine.
+ */
+export function reorderEntityCashPots(
+  allPots: CashPot[],
+  entityId: string,
+  orderedPotIds: string[]
+): CashPot[] {
+  const entityPots = sortCashPots(allPots.filter(p => p.entityId === entityId));
+  const positionMap = new Map<string, number>();
+  let nextIdx = 0;
+
+  for (const id of orderedPotIds) {
+    if (!positionMap.has(id) && entityPots.some(p => p.id === id)) {
+      positionMap.set(id, nextIdx++);
+    }
+  }
+  for (const p of entityPots) {
+    if (!positionMap.has(p.id)) {
+      positionMap.set(p.id, nextIdx++);
+    }
+  }
+
+  return allPots.map(p => {
+    if (p.entityId !== entityId) return p;
+    const order = positionMap.get(p.id);
+    if (order === undefined) return p;
+    return { ...p, displayOrder: order };
+  });
+}
+
+/**
  * Verifica compatibilità dell'entità con i Salvadanai virtuali.
  * Esclude automaticamente fondi pensione, TFR, polizze, investimenti privati e strumenti in quote.
  */
@@ -254,15 +302,29 @@ export function isReinvestedSavebackMovement(
   );
   if (entityPrograms.length > 0) {
     const mDate = getStandardDate(movement.date);
+    const notesLower = (movement.notes || '').toLowerCase();
     for (const p of entityPrograms) {
-      if (mDate >= p.activeFrom) {
-        const rewardTypes = p.rewardMovementTypes && p.rewardMovementTypes.length > 0
-          ? p.rewardMovementTypes
-          : [NonTickerMovementType.CASHBACK];
-        if (rewardTypes.includes(movement.type)) {
-          return true;
+      if (mDate < p.activeFrom) continue;
+      if (p.activeTo) {
+        let maxRewardDate = p.activeTo;
+        if (p.payoutTiming === 'NEXT_PERIOD') {
+          const [yStr, mStr] = getStandardDate(p.activeTo).split('-');
+          const d = new Date(Number(yStr), Number(mStr), 1); // first day of next month
+          const lastNext = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+          maxRewardDate = `${lastNext.getFullYear()}-${String(lastNext.getMonth() + 1).padStart(2, '0')}-${String(lastNext.getDate()).padStart(2, '0')}`;
         }
+        if (mDate > maxRewardDate) continue;
       }
+      const rewardTypes = p.rewardMovementTypes && p.rewardMovementTypes.length > 0
+        ? p.rewardMovementTypes
+        : [NonTickerMovementType.CASHBACK];
+      if (!rewardTypes.includes(movement.type)) continue;
+
+      const rewardKeywords = (p.rewardNoteKeywords || []).map(k => k.trim().toLowerCase()).filter(Boolean);
+      if (rewardKeywords.length > 0 && !rewardKeywords.some(kw => notesLower.includes(kw))) {
+        continue;
+      }
+      return true;
     }
   }
 
@@ -1008,10 +1070,12 @@ export function calculateEntityCashAllocation(
   }
 
   // 3. Aggregate totals strictly over active (non-archived) pots effective by limitDate
-  const effectiveActivePots = activePots.filter(p => {
-    const potEff = p.effectiveDate ? getStandardDate(p.effectiveDate) : entityEffectiveDate;
-    return !limitDate || potEff <= limitDate;
-  });
+  const effectiveActivePots = sortCashPots(
+    activePots.filter(p => {
+      const potEff = p.effectiveDate ? getStandardDate(p.effectiveDate) : entityEffectiveDate;
+      return !limitDate || potEff <= limitDate;
+    })
+  );
 
   let fixedReservesTotal = 0;
   let projectPotsTotal = 0;
@@ -1402,3 +1466,193 @@ export function validateReallocation(params: {
     resultingDeficit
   };
 }
+
+export type AllocationHistoryOrigin = 'EVENT' | 'AUTO_YIELD' | 'AUTO_PROJECT' | 'MANUAL';
+export type AllocationHistoryOriginFilter = 'ALL' | 'EVENTS' | 'MOVEMENTS';
+
+export interface AllocationHistoryEntry {
+  id: string;
+  origin: AllocationHistoryOrigin;
+  isDerivedFromMovement: boolean;
+  date: string; // normalized YYYY-MM-DD
+  createdAt?: string;
+  eventId?: string;
+  eventType?: CashAllocationEvent['type'];
+  movementId?: string;
+  movementType?: NonTickerMovement['type'];
+  sourcePotId?: string;
+  targetPotId?: string;
+  amount: number; // always >= 0
+  signedDelta: number; // signed relative to filterPotId (or global pot impact when ALL)
+  direction: 'IN' | 'OUT' | 'TRANSFER' | 'TARGET';
+  notes?: string;
+  deletable: boolean;
+}
+
+/**
+ * Costruisce lo storico unificato e cronologico di tutte le variazioni sui salvadanai
+ * di un'entità combinando:
+ * 1) Tutti gli eventi persistiti in `cashAllocationEvents`
+ * 2) Tutte le variazioni derivate dai movimenti reali (`AUTO_YIELD`, `AUTO_PROJECT`, `MANUAL`)
+ *    presenti in `summary.movementResolutionMap`, evitando rigorosamente di duplicare
+ *    le righe già coperte da un evento esplicito (`source === 'EVENT'`).
+ */
+export function buildEntityAllocationHistoryEntries(params: {
+  entityId: string;
+  events: CashAllocationEvent[];
+  movements: NonTickerMovement[];
+  summary: EntityCashAllocationSummary;
+  filterPotId?: string;
+  originFilter?: AllocationHistoryOriginFilter;
+}): AllocationHistoryEntry[] {
+  const {
+    entityId,
+    events,
+    movements,
+    summary,
+    filterPotId = 'ALL',
+    originFilter = 'ALL'
+  } = params;
+
+  const entries: AllocationHistoryEntry[] = [];
+
+  const movementById = new Map<string, NonTickerMovement>();
+  for (const m of movements) {
+    if (m.entityId === entityId) {
+      movementById.set(m.id, m);
+    }
+  }
+
+  // 1. All persisted CashAllocationEvent rows for this entity
+  for (const ev of events) {
+    if (ev.entityId !== entityId) continue;
+    const amt = roundMoney(Math.max(0, Number(ev.amount) || 0));
+    const dStr = getStandardDate(ev.date);
+
+    let direction: AllocationHistoryEntry['direction'] = 'TRANSFER';
+    let signedDelta = 0;
+
+    switch (ev.type) {
+      case 'INITIAL_ALLOCATION':
+      case 'ALLOCATE':
+        direction = 'IN';
+        signedDelta = amt;
+        break;
+      case 'RELEASE':
+        direction = 'OUT';
+        signedDelta = -amt;
+        break;
+      case 'TARGET_ADJUSTMENT':
+        direction = 'TARGET';
+        signedDelta = 0;
+        break;
+      case 'REALLOCATE':
+        direction = 'TRANSFER';
+        if (filterPotId !== 'ALL') {
+          if (ev.targetPotId === filterPotId && ev.sourcePotId !== filterPotId) {
+            signedDelta = amt;
+          } else if (ev.sourcePotId === filterPotId && ev.targetPotId !== filterPotId) {
+            signedDelta = -amt;
+          }
+        }
+        break;
+      case 'MOVEMENT_ALLOCATION':
+      case 'YIELD_ALLOCATION': {
+        const hasTargetPot = Boolean(ev.targetPotId && ev.targetPotId !== 'FREE_CASH');
+        const hasSourcePot = Boolean(ev.sourcePotId && ev.sourcePotId !== 'FREE_CASH');
+        if (hasTargetPot && !hasSourcePot) {
+          direction = 'IN';
+          signedDelta = amt;
+        } else if (hasSourcePot && !hasTargetPot) {
+          direction = 'OUT';
+          signedDelta = -amt;
+        } else {
+          direction = 'TRANSFER';
+          if (filterPotId !== 'ALL') {
+            if (ev.targetPotId === filterPotId) signedDelta = amt;
+            else if (ev.sourcePotId === filterPotId) signedDelta = -amt;
+          }
+        }
+        break;
+      }
+    }
+
+    const linkedMovement = ev.movementId ? movementById.get(ev.movementId) : undefined;
+    entries.push({
+      id: `ev::${ev.id}`,
+      origin: 'EVENT',
+      isDerivedFromMovement: false,
+      date: dStr,
+      createdAt: ev.createdAt,
+      eventId: ev.id,
+      eventType: ev.type,
+      movementId: ev.movementId,
+      movementType: linkedMovement?.type,
+      sourcePotId: ev.sourcePotId,
+      targetPotId: ev.targetPotId,
+      amount: amt,
+      signedDelta: roundMoney(signedDelta),
+      direction,
+      notes: ev.notes || linkedMovement?.notes,
+      deletable: true
+    });
+  }
+
+  // 2. Derived movement allocations (skip explicit EVENT entries to prevent duplicates)
+  summary.movementResolutionMap.forEach((res, movementId) => {
+    const mov = movementById.get(movementId);
+    if (!mov) return;
+    const dStr = getStandardDate(mov.date);
+
+    res.allocations.forEach((alloc, idx) => {
+      if (alloc.source === 'EVENT') return;
+      const absAmt = roundMoney(Math.abs(alloc.amount));
+      if (absAmt <= 0) return;
+
+      const isIn = alloc.amount >= 0;
+      const origin: AllocationHistoryOrigin =
+        alloc.source === 'AUTO_YIELD'
+          ? 'AUTO_YIELD'
+          : alloc.source === 'AUTO_PROJECT'
+          ? 'AUTO_PROJECT'
+          : 'MANUAL';
+
+      entries.push({
+        id: `mov::${movementId}::${alloc.potId}::${idx}`,
+        origin,
+        isDerivedFromMovement: true,
+        date: dStr,
+        createdAt: undefined,
+        movementId,
+        movementType: mov.type,
+        sourcePotId: isIn ? undefined : alloc.potId,
+        targetPotId: isIn ? alloc.potId : undefined,
+        amount: absAmt,
+        signedDelta: isIn ? absAmt : -absAmt,
+        direction: isIn ? 'IN' : 'OUT',
+        notes: mov.notes,
+        deletable: false
+      });
+    });
+  });
+
+  // 3. Filter by pot and origin
+  const filtered = entries.filter(entry => {
+    if (originFilter === 'EVENTS' && entry.isDerivedFromMovement) return false;
+    if (originFilter === 'MOVEMENTS' && !entry.isDerivedFromMovement) return false;
+    if (filterPotId === 'ALL') return true;
+    return entry.sourcePotId === filterPotId || entry.targetPotId === filterPotId;
+  });
+
+  // 4. Sort newest first with deterministic tie-breaking
+  filtered.sort((a, b) => {
+    const dCmp = b.date.localeCompare(a.date);
+    if (dCmp !== 0) return dCmp;
+    const cCmp = (b.createdAt || '').localeCompare(a.createdAt || '');
+    if (cCmp !== 0) return cCmp;
+    return b.id.localeCompare(a.id);
+  });
+
+  return filtered;
+}
+

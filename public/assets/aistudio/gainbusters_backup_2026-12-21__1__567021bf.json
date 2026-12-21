@@ -1,0 +1,3328 @@
+{
+  "settings": {
+    "theme": "system",
+    "defaultCurrency": "EUR",
+    "passwordSet": true,
+    "selectedInflationId": "FOI",
+    "lang": "it",
+    "targetWeights": {
+      "VWCE.DE": 80,
+      "VAGF.DE": 20,
+      "VAGF (Multi-Borsa)": 20,
+      "VAGF (MULTI-BORSA)": 20,
+      "VWCE (Multi-Borsa)": 80,
+      "VWCE (MULTI-BORSA)": 80
+    },
+    "includeCommissions": false,
+    "aggregateInstrumentsView": true,
+    "nonTickerTablePreferences": {
+      "sortColumn": "date",
+      "sortDirection": "desc",
+      "visibleColumns": [
+        "date",
+        "entity",
+        "type",
+        "amount",
+        "valuation",
+        "units",
+        "netReturn",
+        "source",
+        "notes",
+        "actions"
+      ],
+      "pageSize": 100
+    }
+  },
+  "accounts": [
+    {
+      "id": "acc-a54iszx",
+      "name": "Fineco",
+      "currency": "EUR",
+      "includeInDashboard": true
+    },
+    {
+      "id": "acc-1cu33tm",
+      "name": "Trade Republic",
+      "currency": "EUR",
+      "includeInDashboard": true
+    }
+  ],
+  "portfolios": [
+    {
+      "id": "port-3zb8n6y",
+      "accountId": "acc-a54iszx",
+      "name": "Lazy: 4364400",
+      "includeInDashboard": true
+    },
+    {
+      "id": "port-70j5ubj",
+      "accountId": "acc-1cu33tm",
+      "name": "Lazy: 7294486801",
+      "includeInDashboard": true
+    },
+    {
+      "id": "port-98y57fl",
+      "accountId": "acc-1cu33tm",
+      "name": "Fondo Emergenza",
+      "includeInDashboard": false
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-k0pi6mk",
+      "portfolioId": "port-3zb8n6y",
+      "date": "2026-05-20T11:22",
+      "type": "BUY",
+      "symbol": "VWCE.MI",
+      "qty": 8,
+      "price": 159.04,
+      "commission": 2.95,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-3uuew84",
+      "portfolioId": "port-3zb8n6y",
+      "date": "2026-05-20T11:23",
+      "type": "BUY",
+      "symbol": "VAGF.MI",
+      "qty": 13,
+      "price": 23.44,
+      "commission": 2.95,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-pqmuoja",
+      "portfolioId": "port-3zb8n6y",
+      "date": "2026-06-22T11:23",
+      "type": "BUY",
+      "symbol": "VWCE.MI",
+      "qty": 3,
+      "price": 167.093195,
+      "commission": 2.95,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-kbs1206",
+      "portfolioId": "port-3zb8n6y",
+      "date": "2026-06-22T11:24",
+      "type": "BUY",
+      "symbol": "VAGF.MI",
+      "qty": 7,
+      "price": 23.725,
+      "commission": 2.95,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-ikvnc4o",
+      "portfolioId": "port-3zb8n6y",
+      "date": "2026-07-20T17:47",
+      "type": "BUY",
+      "symbol": "VWCE.MI",
+      "qty": 3,
+      "price": 164.224166,
+      "commission": 2.95,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-s8rartx",
+      "portfolioId": "port-3zb8n6y",
+      "date": "2026-07-20T17:48",
+      "type": "BUY",
+      "symbol": "VAGF.MI",
+      "qty": 5,
+      "price": 23.59,
+      "commission": 2.95,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-v28rtuz",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-08-17T11:41",
+      "type": "BUY",
+      "symbol": "VWCE.DE",
+      "qty": 3.313217,
+      "price": 169.02,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-mjvbldl",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-08-17T11:42",
+      "type": "BUY",
+      "symbol": "VAGF.DE",
+      "qty": 5.957446,
+      "price": 23.5,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-skg8n3h",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-09-02T17:15",
+      "type": "BUY",
+      "symbol": "VAGF.DE",
+      "qty": 0.640461,
+      "price": 23.41,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": "Saveback 08/2026"
+    },
+    {
+      "id": "tx-dtpeqhf",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-09-16T14:49",
+      "type": "BUY",
+      "symbol": "VAGF.DE",
+      "qty": 6.029025,
+      "price": 23.221,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-5e23kpw",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-09-16T16:35",
+      "type": "BUY",
+      "symbol": "VWCE.DE",
+      "qty": 3.372681,
+      "price": 166.04,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-d7lz7ce",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-10-02T16:35",
+      "type": "BUY",
+      "symbol": "VWCE.DE",
+      "qty": 0.087422,
+      "price": 171.58,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": "Saveback 09/2026"
+    },
+    {
+      "id": "tx-apcfp1r",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-10-16T16:37",
+      "type": "BUY",
+      "symbol": "VWCE.DE",
+      "qty": 3.277046,
+      "price": 170.8856,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-z8yqy6y",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-10-16T14:49",
+      "type": "BUY",
+      "symbol": "VAGF.DE",
+      "qty": 6.030323,
+      "price": 23.216,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-zqj3cqm",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-11-02T16:38",
+      "type": "BUY",
+      "symbol": "VWCE.DE",
+      "qty": 0.087701,
+      "price": 169.78,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": "Saveback 10/2026"
+    },
+    {
+      "id": "tx-ggroobj",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-11-16T16:38",
+      "type": "BUY",
+      "symbol": "VWCE.DE",
+      "qty": 3.320498,
+      "price": 168.6494,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-othsfse",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-11-16T14:49",
+      "type": "BUY",
+      "symbol": "VAGF.DE",
+      "qty": 6.023578,
+      "price": 23.242,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-8skhknc",
+      "portfolioId": "port-98y57fl",
+      "date": "2026-12-02T10:11",
+      "type": "BUY",
+      "symbol": "XEON.DE",
+      "qty": 20.202836,
+      "price": 150.9689,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-v8klmc6",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-12-02T16:32",
+      "type": "BUY",
+      "symbol": "VWCE.DE",
+      "qty": 0.08838,
+      "price": 169.72,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": "Saveback 11/2026"
+    },
+    {
+      "id": "tx-bz7fcm8",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-12-16T16:38",
+      "type": "BUY",
+      "symbol": "VWCE.DE",
+      "qty": 3.463374,
+      "price": 161.692,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    },
+    {
+      "id": "tx-3wkel80",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-12-16T14:49",
+      "type": "BUY",
+      "symbol": "VAGF.DE",
+      "qty": 5.927682,
+      "price": 23.618,
+      "commission": 0,
+      "currency": "EUR",
+      "commissionCurrency": "EUR",
+      "notes": ""
+    }
+  ],
+  "transfers": [],
+  "otherCosts": [
+    {
+      "id": "cost-4pancof",
+      "portfolioId": "port-3zb8n6y",
+      "date": "2026-07-08T12:00",
+      "amount": 1.1,
+      "currency": "EUR",
+      "type": "bollo",
+      "notes": "Bollo Q2 2026"
+    },
+    {
+      "id": "cost-lxmjj1j",
+      "portfolioId": "port-70j5ubj",
+      "date": "2026-10-13T16:32",
+      "amount": 0.5,
+      "currency": "EUR",
+      "type": "bollo",
+      "notes": "Bollo Q3 2026 - 04.08.2026 - 30.09.2026"
+    },
+    {
+      "id": "cost-2ddfdf3",
+      "portfolioId": "port-3zb8n6y",
+      "date": "2026-10-07T20:01",
+      "amount": 1.5,
+      "currency": "EUR",
+      "type": "bollo",
+      "notes": "Bollo Q3 2026"
+    }
+  ],
+  "instrumentGroups": [
+    {
+      "id": "grp_vagf_1789148620120",
+      "name": "VAGF (Multi-Borsa)",
+      "tickerSymbols": [
+        "VAGF.DE",
+        "VAGF.MI"
+      ],
+      "notes": "Raggruppamento automatico per ticker base VAGF"
+    },
+    {
+      "id": "grp_vwce_1789148620124",
+      "name": "VWCE (Multi-Borsa)",
+      "tickerSymbols": [
+        "VWCE.DE",
+        "VWCE.MI"
+      ],
+      "notes": "Raggruppamento automatico per ticker base VWCE"
+    }
+  ],
+  "tickerConfigs": {
+    "VWCE.DE": {
+      "isin": "IE00BK5BQT80",
+      "source": "ls",
+      "instrumentId": 1045625
+    },
+    "VAGF.DE": {
+      "isin": "IE00BG47KH54",
+      "source": "ls",
+      "instrumentId": 1045580
+    },
+    "VAGF.MI": {
+      "isin": "IE00BG47KH54",
+      "source": "yahoo"
+    },
+    "VWCE.MI": {
+      "isin": "IE00BK5BQT80",
+      "source": "yahoo"
+    },
+    "XEON.DE": {
+      "isin": "LU0290358497",
+      "source": "yahoo"
+    }
+  },
+  "nonTickerEntities": [
+    {
+      "id": "nte-1789581422431-jpe5y1",
+      "name": "Fondo Pensione - Francesco Garzia - ARCA",
+      "category": "PENSION_FUND",
+      "currency": "EUR",
+      "identifier": "00376358P1",
+      "notes": "F.P. Alta Crescita-C",
+      "createdAt": "2026-09-16T17:57:02.431Z"
+    },
+    {
+      "id": "nte-1789734894102-158rom",
+      "name": "Fondo Emergenza - Trade Republic",
+      "category": "SAVINGS_ACCOUNT",
+      "currency": "EUR",
+      "createdAt": "2026-09-18T12:34:54.102Z",
+      "virtualCashConfig": {
+        "enabled": true,
+        "effectiveDate": "2026-08-04",
+        "initializedAt": "2026-12-20T20:45:21.199Z",
+        "reconciledBalanceAtInit": 4046.54,
+        "autoAllocateYieldsToPotId": "pot-1797799521199-bssn6i"
+      }
+    },
+    {
+      "id": "nte-1794336179602-ngd3jb",
+      "name": "Fondo Pensione - Vania Lo Bianco - Fon.Te.",
+      "category": "PENSION_FUND",
+      "currency": "EUR",
+      "identifier": "583610",
+      "notes": "Comparto DINAMICO",
+      "createdAt": "2026-11-10T18:42:59.602Z"
+    }
+  ],
+  "nonTickerMovements": [
+    {
+      "id": "ntm-1789581533374-szjz1y",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-02-27",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "Adesione Iniziale - 11/2025",
+      "units": 1.38,
+      "unitPrice": 41.706,
+      "fee": 0,
+      "amount": 57.71
+    },
+    {
+      "id": "ntm-1789581608911-8b5xjw",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-02-27",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "Adesione Iniziale - 11/2025",
+      "units": 0.76,
+      "unitPrice": 41.706,
+      "fee": 6,
+      "amount": 31.51
+    },
+    {
+      "id": "ntm-1789581647423-oy85u8",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-02-27",
+      "type": "TFR",
+      "notes": "Adesione Iniziale - 11/2025",
+      "units": 4.78,
+      "unitPrice": 41.706,
+      "amount": 199.3
+    },
+    {
+      "id": "ntm-1789581721798-7ck8mr",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-02-27",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "12/2025 + 13/2025",
+      "units": 2.66,
+      "unitPrice": 41.706,
+      "amount": 111.14
+    },
+    {
+      "id": "ntm-1789581750078-e46ok3",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-02-27",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "12/2025 + 13/2025",
+      "units": 1.73,
+      "unitPrice": 41.706,
+      "amount": 72.24
+    },
+    {
+      "id": "ntm-1789581812110-vtl2fe",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-02-27",
+      "type": "TFR",
+      "notes": "12/2025 + 13/2025",
+      "units": 9.2,
+      "unitPrice": 41.706,
+      "amount": 383.84
+    },
+    {
+      "id": "ntm-1789582272262-5ge0k5",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-04-30",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "01/2026",
+      "units": 1.32,
+      "unitPrice": 42.056,
+      "amount": 55.57
+    },
+    {
+      "id": "ntm-1789582312773-40nvmj",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-04-30",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "01/2026",
+      "units": 0.86,
+      "unitPrice": 42.056,
+      "amount": 36.12
+    },
+    {
+      "id": "ntm-1789582344726-whzpti",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-04-30",
+      "type": "TFR",
+      "notes": "01/2026",
+      "units": 4.56,
+      "unitPrice": 42.056,
+      "amount": 191.92
+    },
+    {
+      "id": "ntm-1789582525173-j6u5r1",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-04-30",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "02/2026",
+      "units": 1.32,
+      "unitPrice": 42.056,
+      "amount": 55.57
+    },
+    {
+      "id": "ntm-1789582572990-np1pp4",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-04-30",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "02/2026",
+      "units": 0.86,
+      "unitPrice": 42.056,
+      "amount": 36.12
+    },
+    {
+      "id": "ntm-1789582615326-rza3xh",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-04-30",
+      "type": "TFR",
+      "notes": "02/2026",
+      "units": 4.56,
+      "unitPrice": 42.056,
+      "amount": 191.92
+    },
+    {
+      "id": "ntm-1789582758154-rk43vm",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-04-30",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "03/2026",
+      "units": 1.32,
+      "unitPrice": 42.056,
+      "amount": 55.57
+    },
+    {
+      "id": "ntm-1789582800569-nronp6",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-04-30",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "03/2026",
+      "units": 0.86,
+      "unitPrice": 42.056,
+      "amount": 36.12
+    },
+    {
+      "id": "ntm-1789582834118-b7z97g",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-04-30",
+      "type": "TFR",
+      "notes": "03/2026",
+      "units": 4.56,
+      "unitPrice": 42.056,
+      "amount": 191.92
+    },
+    {
+      "id": "ntm-1789582952913-1sfxy5",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-06-30",
+      "type": "custom_1794337575690_xq08",
+      "notes": "TFR Pregresso - 1° rata",
+      "units": 345.89,
+      "unitPrice": 43.46,
+      "amount": 15032.52
+    },
+    {
+      "id": "ntm-1789583025282-8ehvs2",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-07-31",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "04/2026",
+      "units": 1.27,
+      "unitPrice": 43.605,
+      "amount": 55.57
+    },
+    {
+      "id": "ntm-1789583059258-xh90lr",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-07-31",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "04/2026",
+      "units": 0.83,
+      "unitPrice": 43.605,
+      "amount": 36.12
+    },
+    {
+      "id": "ntm-1789583089754-is0eie",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-07-31",
+      "type": "TFR",
+      "notes": "04/2026",
+      "units": 4.4,
+      "unitPrice": 43.605,
+      "amount": 191.92
+    },
+    {
+      "id": "ntm-1789583147626-vdtbjk",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-07-31",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "05/2026",
+      "units": 1.3,
+      "unitPrice": 43.605,
+      "amount": 56.63
+    },
+    {
+      "id": "ntm-1789583177329-hr8se7",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-07-31",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "05/2026",
+      "units": 0.85,
+      "unitPrice": 43.605,
+      "amount": 36.81
+    },
+    {
+      "id": "ntm-1789583222778-avwa08",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-07-31",
+      "type": "TFR",
+      "notes": "05/2026",
+      "units": 4.49,
+      "unitPrice": 43.605,
+      "amount": 195.59
+    },
+    {
+      "id": "ntm-1789583337289-u2rczr",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-07-31",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "06/2026",
+      "units": 1.27,
+      "unitPrice": 43.605,
+      "amount": 55.57
+    },
+    {
+      "id": "ntm-1789583411898-br8key",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-07-31",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "06/2026",
+      "units": 0.83,
+      "unitPrice": 43.605,
+      "amount": 36.12
+    },
+    {
+      "id": "ntm-1789583443737-yu9gwo",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-07-31",
+      "type": "TFR",
+      "notes": "06/2026",
+      "units": 4.4,
+      "unitPrice": 43.605,
+      "amount": 191.92
+    },
+    {
+      "id": "ntm-1789583512102-x0vcae",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-09-16",
+      "type": "VALUATION",
+      "valuation": 17960.61
+    },
+    {
+      "id": "ntm_1789734960378_zd8djex",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-05",
+      "type": "custom_1790434949054_py39",
+      "amount": 100,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "019fd2a3-c9a6-7881-a27c-61b18fd4678f",
+      "importProvider": "trade_republic",
+      "projectIds": [
+        "proj-1796239870545-t61mt"
+      ]
+    },
+    {
+      "id": "ntm_1789734960378_zzedrir",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-09",
+      "type": "DEPOSIT",
+      "amount": 1061,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "019fe678-f1c0-7ef8-b758-35382dc80197",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_x75x2d8",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-10",
+      "type": "custom_1790434949054_py39",
+      "amount": 5800,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "019febe9-f46a-76ee-ae5d-83d4dfd17321",
+      "importProvider": "trade_republic",
+      "projectIds": [
+        "proj-1796239870545-t61mt"
+      ],
+      "potAllocations": [
+        {
+          "potId": "pot-1797800979620-zszc15",
+          "amount": 5800
+        }
+      ]
+    },
+    {
+      "id": "ntm_1789734960378_v4q814g",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-14",
+      "type": "custom_1790437221458_244j",
+      "amount": 700,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "019ffd46-6e9c-7694-a5d7-7df8f535f280",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_nn6mgcy",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-17",
+      "type": "CARD_SPEND",
+      "amount": 1059,
+      "notes": "BELLA ITALIA & EFA VIL",
+      "externalId": "01a00f3b-572a-7c43-b0c0-30ed006bc39b",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_tj3vy3j",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-17",
+      "type": "INVESTMENT",
+      "amount": 140,
+      "units": 5.957446,
+      "unitPrice": 23.5,
+      "notes": "Savings plan execution IE00BG47KH54 Vanguard Funds PLC - Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulating, quantity: 5.957446",
+      "externalId": "e41b899c-10da-4836-9f31-7323194add26",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_zzmogd5",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-17",
+      "type": "INVESTMENT",
+      "amount": 560,
+      "units": 3.313217,
+      "unitPrice": 169.02,
+      "notes": "Savings plan execution IE00BK5BQT80 Vanguard Funds PLC - Vanguard FTSE All-World UCITS ETF (USD) Accumulating, quantity: 3.313217",
+      "externalId": "e247cf8e-dbd1-47cf-9f9b-a54f75d0dc3b",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_bi9vz86",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-20",
+      "type": "DEPOSIT",
+      "amount": 450,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a01eef-d484-7071-a3f0-4627f5488663",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_8fsz0ny",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-22",
+      "type": "CARD_SPEND",
+      "amount": 36.95,
+      "notes": "MC DONALD'S",
+      "externalId": "01a02940-5be8-72d4-b173-b08ad9660cbc",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_efpz69z",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-23",
+      "type": "CARD_SPEND",
+      "amount": 27,
+      "notes": "ITP SPA - A21",
+      "externalId": "01a02ea3-b418-7109-8ca7-fb7ee8e7ccde",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_zh4ubv7",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-24",
+      "type": "CARD_SPEND",
+      "amount": 87.53,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a0334f-74e3-7eda-a2bc-8a3a31ab3a77",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_0hcnp2e",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-24",
+      "type": "CARD_SPEND",
+      "amount": 14.92,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a0334f-74ba-71e0-835a-f5a8ba088ad5",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_ht79leu",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-24",
+      "type": "CARD_SPEND",
+      "amount": 38,
+      "notes": "TURKISH KEBAB PIZZA",
+      "externalId": "01a0337e-7b29-7874-966d-506f6cb377bb",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_tepofjc",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-24",
+      "type": "CARD_SPEND",
+      "amount": 28,
+      "notes": "BARABASCHI STEFANO",
+      "externalId": "01a033c1-b336-7cf2-a6bb-c76e346414a0",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_z1lfp18",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-25",
+      "type": "CARD_SPEND",
+      "amount": 59.21,
+      "notes": "SPOIL COLONNINA SELF",
+      "externalId": "01a03938-35ee-7d30-a8c5-31c49bb16c30",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_qk3r2tu",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-27",
+      "type": "CARD_SPEND",
+      "amount": 67,
+      "notes": "COIL ROTTOFRENO",
+      "externalId": "01a04253-12f4-735b-924a-b1b6b863b99d",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_uecuf1v",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-27",
+      "type": "CARD_SPEND",
+      "amount": 36.01,
+      "notes": "LIDL 2053",
+      "externalId": "01a04334-ac33-7374-b5cd-d296e41811d9",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_ws7so4m",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-30",
+      "type": "CARD_SPEND",
+      "amount": 18,
+      "notes": "BARABASCHI STEFANO",
+      "externalId": "01a0535d-5a2d-7415-89fe-8445ac7842e5",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_1hfj99i",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-31",
+      "type": "CARD_SPEND",
+      "amount": 27.97,
+      "notes": "DECATHLON 00000676",
+      "externalId": "01a057aa-a0ac-7010-a6a6-61cf3e89dcbb",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_l4vbuiv",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-01",
+      "type": "RETURN",
+      "grossReturn": 11.77,
+      "taxAmount": 3.06,
+      "netReturn": 8.71,
+      "isReinvested": true,
+      "notes": "Interest payment for payout collection 01a05b64-df0a-76fd-a411-5bd2e7b79d07",
+      "externalId": "01a05cf5-420f-7912-a37b-49bd3cf5f8e0",
+      "importProvider": "trade_republic",
+      "projectIds": [
+        "proj-1796239870545-t61mt"
+      ]
+    },
+    {
+      "id": "ntm_1789734960378_tyqdr3c",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-01",
+      "type": "CASHBACK",
+      "amount": 14.99,
+      "notes": "Cash reward allocation f68a3684-3950-4b67-88f4-dd8d16cc53f6 for reservation: 9d3e05aa-50ae-4464-9a39-90f69a274c64",
+      "externalId": "01a05a85-cb46-7f5b-a147-24ed71d0eeae",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_k4n0tku",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-02",
+      "type": "INVESTMENT",
+      "amount": 14.99,
+      "units": 0.640461,
+      "unitPrice": 23.405,
+      "notes": "Savings plan execution IE00BG47KH54 Vanguard Funds PLC - Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulating, quantity: 0.640461",
+      "externalId": "3df40c16-1004-45f3-b9cf-64d8eb060dc7",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_61k2qnu",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-03",
+      "type": "DEPOSIT",
+      "amount": 300,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a06743-8b9c-7e56-a543-f6455e90004e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_l1nvf7w",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-05",
+      "type": "CARD_SPEND",
+      "amount": 13.05,
+      "notes": "MAX FACTORY FASHION AN",
+      "externalId": "01a07121-a2ce-78db-a808-e5f24cf152a1",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_ri83d69",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-07",
+      "type": "CARD_SPEND",
+      "amount": 6,
+      "notes": "FARMACIA GUIDOTTI GIANCA",
+      "externalId": "01a07bf2-1676-7db2-a55f-564c37fb321f",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_1zhpmnc",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-08",
+      "type": "CARD_SPEND",
+      "amount": 0.85,
+      "notes": "MAX FACTORY MULTY FASHIO",
+      "externalId": "01a0802c-6528-797c-ab74-3302cfc7fc25",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_esnacf7",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-10",
+      "type": "CARD_SPEND",
+      "amount": 16.19,
+      "notes": "BLUKIDS",
+      "externalId": "01a08a5f-9d9d-73a4-8105-ee2aae2fad09",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_qs6k3hk",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-10",
+      "type": "CARD_SPEND",
+      "amount": 16.33,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a08ae9-bcf7-76a4-9d4f-5cc78d3bb87b",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_14kvise",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-11",
+      "type": "CARD_SPEND",
+      "amount": 18.23,
+      "notes": "MAX FACTORY FASHION AN",
+      "externalId": "01a0901d-5c36-7e97-9452-36443f59bcab",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_lp9r7vq",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-12",
+      "type": "CARD_SPEND",
+      "amount": 15,
+      "notes": "BARABASCHI STEFANO",
+      "externalId": "01a094cb-d017-7881-b690-f32dcd7266d4",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_ky4kqoz",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-12",
+      "type": "DEPOSIT",
+      "amount": 200,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a094d6-eb75-7594-ab35-166afd0f8c03",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_wwckqvr",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-12",
+      "type": "CARD_SPEND",
+      "amount": 12,
+      "notes": "S & L MARKET",
+      "externalId": "01a0962d-41a3-7325-b3f7-8e754365c0ee",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_e7cgac3",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-14",
+      "type": "custom_1790437221458_244j",
+      "amount": 700,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a09ce9-c011-70f7-b9cc-9ebf794f46f6",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_8d9ffni",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-14",
+      "type": "CARD_SPEND",
+      "amount": 50.28,
+      "notes": "MAX FACTORY FASHION AN",
+      "externalId": "01a09f53-2a6d-74a4-b764-de5bd7e37791",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_j1yc8g8",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-14",
+      "type": "CARD_SPEND",
+      "amount": 38,
+      "notes": "TURKISH KEBAB PIZZA",
+      "externalId": "01a09fac-e269-7264-b5d5-1fd0a716d6bb",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_15eav90",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-15",
+      "type": "CARD_SPEND",
+      "amount": 27.43,
+      "notes": "DI MEGLIO",
+      "externalId": "01a0a56c-9569-71eb-bfb0-63a057fd3455",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_s4f6arz",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-16",
+      "type": "INVESTMENT",
+      "amount": 140,
+      "units": 6.029025,
+      "unitPrice": 23.221,
+      "notes": "Savings plan execution IE00BG47KH54 Vanguard Funds PLC - Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulating, quantity: 6.029025",
+      "externalId": "7f0a0a34-87eb-4ff4-94a6-5b10b5228f0e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_j1q9pdh",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-16",
+      "type": "CARD_SPEND",
+      "amount": 17.2,
+      "notes": "BARABASCHI STEFANO",
+      "externalId": "01a0aa8c-a155-7db8-bfeb-da4469115c3e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_oylyq2l",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-16",
+      "type": "INVESTMENT",
+      "amount": 560,
+      "units": 3.372681,
+      "unitPrice": 166.04,
+      "notes": "Savings plan execution IE00BK5BQT80 Vanguard Funds PLC - Vanguard FTSE All-World UCITS ETF (USD) Accumulating, quantity: 3.372681",
+      "externalId": "469a1a0b-ddf6-4022-9471-9ac890648207",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_eker7uw",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-17",
+      "type": "CARD_SPEND",
+      "amount": 30,
+      "notes": "COIL ROTTOFRENO",
+      "externalId": "01a0ae4b-1475-795a-b836-5f570492923b",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_po2kmt1",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-17",
+      "type": "CARD_SPEND",
+      "amount": 35.98,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a0af91-a2f3-7b3e-975f-3661a66f7fe5",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_xbbwa62",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-17",
+      "type": "CARD_SPEND",
+      "amount": 19.53,
+      "notes": "MAX FACTORY MULTY FASHIO",
+      "externalId": "01a0af9b-f156-7eea-b61d-99b03b0515e4",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1789734960378_v168mpm",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-17",
+      "type": "DEPOSIT",
+      "amount": 300,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a0b007-c543-7fd2-9635-d7b43ead4fb4",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_e9gce6s",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-18",
+      "type": "CARD_SPEND",
+      "amount": 14.92,
+      "notes": "MAX FACTORY FASHION AN",
+      "externalId": "01a0b412-a6dc-7ec9-b5eb-deb27e4906f2",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_cp8xn4s",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-18",
+      "type": "CARD_SPEND",
+      "amount": 29.35,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a0b441-67a6-732d-8a44-54cf595d54a9",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_ej5z39i",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-18",
+      "type": "CARD_SPEND",
+      "amount": 19.9,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a0b441-68d8-7bc4-b21e-32a6bd0fea38",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_d5mk6ul",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-18",
+      "type": "CARD_SPEND",
+      "amount": 208.24,
+      "notes": "PagoPA Banca Sella - Bollo Auris",
+      "externalId": "01a0b4bc-074a-7f58-a330-ba725f588a19",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_mndiovu",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-19",
+      "type": "DEPOSIT",
+      "amount": 200,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a0b88a-0c8d-7def-a2ca-359e6b69c888",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_w8d2j9l",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-19",
+      "type": "CARD_SPEND",
+      "amount": 14.42,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a0b998-e918-7e49-8c70-75278bb364dd",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_wi29igg",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-19",
+      "type": "CARD_SPEND",
+      "amount": 21.9,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a0b998-e98e-7238-9e52-bbb521a79c42",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_06bxhwz",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-19",
+      "type": "CARD_SPEND",
+      "amount": 55.95,
+      "notes": "AUSL PC PO CASTEL S.GIOVA",
+      "externalId": "01a0b9df-e552-7c94-9207-e86e08f7de90",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_3dj2zx7",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-20",
+      "type": "CARD_SPEND",
+      "amount": 6.5,
+      "notes": "NI HAO PIACENZA",
+      "externalId": "01a0bec8-74fc-747a-a6eb-f7edc042ee38",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_t87ci73",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-20",
+      "type": "CARD_SPEND",
+      "amount": 5.9,
+      "notes": "LIBRERIE COOP SPA",
+      "externalId": "01a0bf60-a7ad-75fc-a70e-531c6041c5f6",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_kplmz23",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-21",
+      "type": "CARD_SPEND",
+      "amount": 25,
+      "notes": "CSB SCACCHI",
+      "externalId": "01a0c322-0c25-7645-bc25-0438854d73c9",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_f3eunmi",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-21",
+      "type": "CARD_SPEND",
+      "amount": 188.86,
+      "notes": "IPER GOTICO",
+      "externalId": "01a0c3e7-7a52-7ba1-836c-d520c7e5adf9",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_io7m6ng",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-21",
+      "type": "CARD_SPEND",
+      "amount": 82.16,
+      "notes": "IPER GOTICO",
+      "externalId": "01a0c3e7-7ac3-70f4-b468-3efc41a6fa5c",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_glew06i",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-22",
+      "type": "CARD_SPEND",
+      "amount": 30,
+      "notes": "COIL ROTTOFRENO",
+      "externalId": "01a0c82a-66c2-7eb9-bf91-e25a8b67396f",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_yzr9gel",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-22",
+      "type": "DEPOSIT",
+      "amount": 500,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a0c9dd-f121-7f1e-bc5b-40c1f00b69d5",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_9n7bxxl",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-23",
+      "type": "CARD_SPEND",
+      "amount": 54.76,
+      "notes": "PIACENZA PETROLI SPA",
+      "externalId": "01a0ce16-f19f-79e2-8509-d66fc53dbd81",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_q3kg3zz",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-23",
+      "type": "CARD_SPEND",
+      "amount": 18.33,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a0ce24-8ab1-7cce-a7a8-f2b60a85a4d0",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_tygh0ze",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-24",
+      "type": "CARD_SPEND",
+      "amount": 190,
+      "notes": "F.C.ROTTOFRENO ASSOCIAZI",
+      "externalId": "01a0d2b4-4b94-740c-a59c-b8207f471784",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_rbnjslv",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-24",
+      "type": "CARD_SPEND",
+      "amount": 95,
+      "notes": "F.C.ROTTOFRENO ASSOCIAZI",
+      "externalId": "01a0d2b4-4c26-7684-be9f-210d501c1bbf",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_chdvyko",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-26",
+      "type": "CARD_SPEND",
+      "amount": 25,
+      "notes": "BARABASCHI STEFANO",
+      "externalId": "01a0dcc6-4b08-79fd-9918-8ca03341f48d",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790434670238_ny36xuy",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-26",
+      "type": "CARD_SPEND",
+      "amount": 14.67,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a0ddbb-19dd-7d02-8fae-85bc1188f88f",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790708982695_0ky1axs",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-26",
+      "type": "DEPOSIT",
+      "amount": 50,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a0de5e-b976-735b-822d-cd1fc67e4745",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790708982695_7qjnl3n",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-26",
+      "type": "CARD_SPEND",
+      "amount": 51.5,
+      "notes": "MAX FACTORY MULTY FASHIO",
+      "externalId": "01a0de87-cedf-74a7-99f0-70205a431363",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790708982695_rfxfi08",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-09-28",
+      "type": "CARD_SPEND",
+      "amount": 76.37,
+      "notes": "SPOIL COLONNINA SELF",
+      "externalId": "01a0e827-bdd3-730d-b7c4-f6df1a426fb1",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1790967558453_28ghykf",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-01",
+      "type": "RETURN",
+      "grossReturn": 15.28,
+      "taxAmount": 3.97,
+      "netReturn": 11.31,
+      "isReinvested": true,
+      "notes": "Interest payment for payout collection 01a0f5d2-2fe8-7a13-8650-edc2e59df0f2",
+      "externalId": "01a0f7a2-9d1d-7015-b368-044aa3168ffe",
+      "importProvider": "trade_republic",
+      "projectIds": [
+        "proj-1796239870545-t61mt"
+      ]
+    },
+    {
+      "id": "ntm_1790967558453_hz8a3a2",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-01",
+      "type": "DEPOSIT",
+      "amount": 500,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a0f7fe-4a84-757f-be1f-475cba7b15c2",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791014875548_gx68o9u",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-01",
+      "type": "CASHBACK",
+      "amount": 15,
+      "notes": "Cash reward allocation 5a0027e9-16e0-4a01-8f2a-f567b2e9c42c for reservation: f6bdae3d-7592-409e-b90e-a347032cc6f1",
+      "externalId": "01a0f4b2-f70d-780c-9a0c-6edaea6013e2",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791014875548_o54blan",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-02",
+      "type": "CARD_SPEND",
+      "amount": 14.9,
+      "notes": "FARMACIA ZANGRANDI SRL",
+      "externalId": "01a0fd0d-98a2-70f7-bcfb-8c28d118266e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791014875548_c11t4fi",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-02",
+      "type": "CARD_SPEND",
+      "amount": 7,
+      "notes": "FRUTTA E VERDURA  BARABA",
+      "externalId": "01a0fd11-f9b3-7025-a19c-8b0e87484cdd",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791014875548_ixq1ero",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-02",
+      "type": "INVESTMENT",
+      "amount": 15,
+      "units": 0.087422,
+      "unitPrice": 171.58,
+      "notes": "Savings plan execution IE00BK5BQT80 Vanguard Funds PLC - Vanguard FTSE All-World UCITS ETF (USD) Accumulating, quantity: 0.087422",
+      "externalId": "5992f117-89ac-4e78-b041-59aba3de1de8",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_jppz9kl",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-03",
+      "type": "CARD_SPEND",
+      "amount": 2,
+      "notes": "FARMACIA ZANGRANDI SRL",
+      "externalId": "01a10268-d97a-7778-8f71-79890dd821be",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_d9fba7c",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-04",
+      "type": "CARD_SPEND",
+      "amount": 2.32,
+      "notes": "DI MEGLIO",
+      "externalId": "01a10701-9b6d-7bf0-94d6-d78d6d1631b2",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_3sp6jao",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-05",
+      "type": "CARD_SPEND",
+      "amount": 11.6,
+      "notes": "ASPIT PIACENZA SUD   -",
+      "externalId": "01a10bba-37d9-74bc-b309-fd1334924916",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_t24a5z6",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-05",
+      "type": "CARD_SPEND",
+      "amount": 13.6,
+      "notes": "ADS CHIENTI OVEST",
+      "externalId": "01a10bda-07b3-7037-afe0-709399246fad",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_craky6i",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-06",
+      "type": "CARD_SPEND",
+      "amount": 4.99,
+      "notes": "LIDL 2067",
+      "externalId": "01a1117e-0c07-7390-8e3b-1681c80cfdbb",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_o2b5gw4",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-06",
+      "type": "CARD_SPEND",
+      "amount": 115.02,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a111c4-2ba5-75ee-b019-61c2c80c123c",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_8urac3j",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-07",
+      "type": "CARD_SPEND",
+      "amount": 10.62,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a116f1-09c9-7926-b856-5f3f656af23b",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_s1pinpt",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-08",
+      "type": "DEPOSIT",
+      "amount": 600,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a11a62-ab7b-74f7-ae3e-bebb18541a1b",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_h7jb9f7",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-08",
+      "type": "CARD_SPEND",
+      "amount": 22.14,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a11b2f-22ce-799a-8d7b-4fd5927a87f0",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_0m30enq",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-08",
+      "type": "CARD_SPEND",
+      "amount": 12.5,
+      "notes": "ITP SPA - A21",
+      "externalId": "01a11b41-a6ad-7f1c-89e3-902096c551a2",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1791468061971_uy4yj65",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-08",
+      "type": "CARD_SPEND",
+      "amount": 21.63,
+      "notes": "ADS GARGANO EST",
+      "externalId": "01a11bc4-c85f-7eac-8a5f-b93ac8e0b059",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm-1791468659083-us3d4d",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-08",
+      "type": "VALUATION",
+      "valuation": 17821.66
+    },
+    {
+      "id": "ntm_1792589319266_5b0hl98",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-10",
+      "type": "CARD_SPEND",
+      "amount": 11.24,
+      "notes": "WORLDPAY PAGOPA",
+      "externalId": "01a1259f-7623-71ae-b5ca-c3b5ae5ad14d",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_nfkpfoc",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-10",
+      "type": "CARD_SPEND",
+      "amount": 11.24,
+      "notes": "WORLDPAY PAGOPA",
+      "externalId": "01a125a2-45f2-7ccb-99f2-c2dfe5ccc4fe",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_ecxotmf",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-10",
+      "type": "CARD_SPEND",
+      "amount": 1.6,
+      "notes": "FARMACIA GUIDOTTI GIANCA",
+      "externalId": "01a1264d-e0cd-7fe5-b4fa-f22cb5f1a729",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_1bp3xml",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-10",
+      "type": "CARD_SPEND",
+      "amount": 30.3,
+      "notes": "FARMACIA GUIDOTTI GIANCA",
+      "externalId": "01a12653-2864-7240-913b-14e1bef5a2e8",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_mehb1mh",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-11",
+      "type": "CARD_SPEND",
+      "amount": 21,
+      "notes": "BARABASCHI STEFANO",
+      "externalId": "01a12bda-60c8-7715-863b-c4f4af32e6d5",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_9nwlmf0",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-12",
+      "type": "CARD_SPEND",
+      "amount": 6,
+      "notes": "BAR 900",
+      "externalId": "01a13066-ef58-7fe9-8006-f9e7a9347bd5",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_l60k8l0",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-12",
+      "type": "CARD_SPEND",
+      "amount": 69,
+      "notes": "RISTORANTE PIZZERIA  LA",
+      "externalId": "01a13068-215d-7c58-8f08-54e4e96d5777",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_nxtyo47",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-13",
+      "type": "CARD_SPEND",
+      "amount": 30,
+      "notes": "CSB SCACCHI",
+      "externalId": "01a134b2-389f-753b-a4dc-16fde9473c25",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_pw3h74j",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-13",
+      "type": "CARD_SPEND",
+      "amount": 35.56,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a134f1-a50a-7db9-9daf-83fc8213ee79",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_c8h64sg",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-14",
+      "type": "custom_1790437221458_244j",
+      "amount": 700,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a13767-978d-7f6a-bd71-57ad7f5a8381",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_t7pbbn9",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-14",
+      "type": "CARD_SPEND",
+      "amount": 55,
+      "notes": "ROSSI PAOLO Q8",
+      "externalId": "01a13aca-81d9-70bb-b6f6-02c885a3faae",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_ywnxljo",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-15",
+      "type": "CARD_SPEND",
+      "amount": 72,
+      "notes": "COIL ROTTOFRENO",
+      "externalId": "01a13ec7-76f7-7353-b19e-9be4eaa71105",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_248a987",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-16",
+      "type": "CARD_SPEND",
+      "amount": 48.04,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a1447b-a7af-7bfb-ab2f-c5a95e70934f",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_kj13xa6",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-16",
+      "type": "INVESTMENT",
+      "amount": 140,
+      "units": 6.030323,
+      "unitPrice": 23.216,
+      "notes": "Savings plan execution IE00BG47KH54 Vanguard Funds PLC - Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulating, quantity: 6.030323",
+      "externalId": "55c37d21-2bb7-45e1-b894-d8b0623a1e76",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_9c1fdb8",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-16",
+      "type": "INVESTMENT",
+      "amount": 560,
+      "units": 3.277046,
+      "unitPrice": 170.8856,
+      "notes": "Savings plan execution IE00BK5BQT80 Vanguard Funds PLC - Vanguard FTSE All-World UCITS ETF (USD) Accumulating, quantity: 3.277046",
+      "externalId": "dda30c3f-dadc-405a-9414-a6b52ec42188",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_vi2rh5a",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-16",
+      "type": "CARD_SPEND",
+      "amount": 13.85,
+      "notes": "MAX FACTORY MULTY FASHIO",
+      "externalId": "01a14535-22e9-75e2-aa50-4c22360586fc",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_0deyng8",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-16",
+      "type": "CARD_SPEND",
+      "amount": 13,
+      "notes": "BARABASCHI STEFANO",
+      "externalId": "01a14536-cc43-76fa-a8c1-f3038d00b648",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_7ythivq",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-17",
+      "type": "CARD_SPEND",
+      "amount": 32.31,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a14a8c-177f-781b-b899-b602620397fd",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_f1p3mfc",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-19",
+      "type": "DEPOSIT",
+      "amount": 400,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a1528b-9447-7987-83a0-26c2c33fdd3e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_tobjx38",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-19",
+      "type": "CARD_SPEND",
+      "amount": 28.7,
+      "notes": "0004 DISPENSA EMILIA",
+      "externalId": "01a1541a-9d6c-785a-b2c7-165620ec8f92",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_dwhsg1u",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-19",
+      "type": "CARD_SPEND",
+      "amount": 11.3,
+      "notes": "ASPIT PIACENZA SUD   -",
+      "externalId": "01a153d1-b258-79f5-a766-6cef5f41496a",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_6koibej",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-19",
+      "type": "CARD_SPEND",
+      "amount": 13,
+      "notes": "ITP SPA - A21",
+      "externalId": "01a153d1-b501-7457-bfa0-bbcdbe9e42f7",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_mhto4ir",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-19",
+      "type": "CARD_SPEND",
+      "amount": 27.9,
+      "notes": "MCDONALD S",
+      "externalId": "01a15405-4ff6-79ab-97cb-4acd0c5c16f8",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_o98xz4a",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-19",
+      "type": "CARD_SPEND",
+      "amount": 89.24,
+      "notes": "156688828 ESSELUNGA ON LI",
+      "externalId": "01a15405-e8c5-76e0-bd07-7d4210ab2b42",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792589319266_84f5xlb",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-21",
+      "type": "OTHER_INFLOW",
+      "amount": 440,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a15dd3-c592-782c-8cfe-e7518dea9da2",
+      "importProvider": "trade_republic",
+      "projectIds": [
+        "proj-1792958332214-1u7vx",
+        "proj-1793126678578-zu25o",
+        "proj-1793133331414-mnkpk"
+      ]
+    },
+    {
+      "id": "ntm_1792589319266_f4u53c9",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-21",
+      "type": "CARD_SPEND",
+      "amount": 18.86,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a15e35-6131-76ce-b2df-3b5f41bbebb8",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792958224801_t7h0vwl",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-13",
+      "type": "STAMP_DUTY_PORTFOLIO",
+      "amount": 0.5,
+      "notes": "Stamp Duty Tax (Portfolio)",
+      "externalId": "01a135ad-947a-7b12-ae14-3d6fae62837e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792958224801_kgt455i",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-13",
+      "type": "STAMP_DUTY_CASH",
+      "amount": 5.4,
+      "notes": "Stamp Duty Tax (Cash)",
+      "externalId": "01a1363c-b802-7d47-9477-67982fb906ec",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792958224801_esoaxnw",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-22",
+      "type": "CARD_SPEND",
+      "amount": 92.69,
+      "notes": "WORLDPAY PAGOPA",
+      "externalId": "01a16316-2c87-7c24-ace0-4432b62285aa",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792958224801_yeafhej",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-24",
+      "type": "CARD_SPEND",
+      "amount": 75,
+      "notes": "COIL ROTTOFRENO",
+      "externalId": "01a16d07-43fa-7b53-937a-4ff3c40a85eb",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1792958224801_3921okn",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-24",
+      "type": "CARD_SPEND",
+      "amount": 39,
+      "notes": "FARMACIA GUIDOTTI GIAN",
+      "externalId": "01a16dbd-b506-73ce-b655-03e1b2742f1e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_sq95ifv",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-26",
+      "type": "CARD_SPEND",
+      "amount": 3,
+      "notes": "AUSL PC SAN NICOLO  CUP",
+      "externalId": "01a17834-9f83-7ce1-9eb4-3fda2ebe5bd2",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_h5t6txs",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-26",
+      "type": "CARD_SPEND",
+      "amount": 45.75,
+      "notes": "MAX FACTORY FASHION AN",
+      "externalId": "01a177cb-9139-7450-a708-2592bc70c5f5",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_8j0n8d0",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-27",
+      "type": "CARD_SPEND",
+      "amount": 54.51,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a17d71-80e7-7524-b484-eb7a2f4e2574",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_k3f9lpu",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-27",
+      "type": "CARD_SPEND",
+      "amount": 103.82,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a17e19-e1a8-7f9a-b252-44300dc5fa8e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_5squk3d",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-28",
+      "type": "CARD_SPEND",
+      "amount": 12.49,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a18344-53bf-7c07-8125-7a74d69066d4",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_vfec11t",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-28",
+      "type": "CARD_SPEND",
+      "amount": 13,
+      "notes": "BARABASCHI STEFANO",
+      "externalId": "01a1834e-92b9-7e07-8724-2430229b8e9d",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_tn2zmg7",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-28",
+      "type": "CARD_SPEND",
+      "amount": 56,
+      "notes": "STAZ DI SERV ERG MARUFFI",
+      "externalId": "01a18355-fb87-72e2-81c8-1cd466e49590",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_5yxo17p",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-29",
+      "type": "DEPOSIT",
+      "amount": 500,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a187ac-cb94-795e-a6ab-351c1282990a",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_eocncgd",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-30",
+      "type": "CARD_SPEND",
+      "amount": 36,
+      "notes": "COIL ROTTOFRENO",
+      "externalId": "01a18c66-0497-7d8e-85d7-8e0560723219",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_ixlqxeh",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-30",
+      "type": "CARD_SPEND",
+      "amount": 12.85,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a18d70-d927-7b2f-8b9b-2d8082a12866",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_xnpgicg",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-31",
+      "type": "CARD_SPEND",
+      "amount": 11.3,
+      "notes": "ASPIT PIACENZA SUD   -",
+      "externalId": "01a1923f-1d63-774f-b9cf-2db6df1200d0",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_httd1g2",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-31",
+      "type": "CARD_SPEND",
+      "amount": 25.21,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a1921c-4f4b-7957-b452-71ece8c56b49",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_xu37ys3",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-31",
+      "type": "CARD_SPEND",
+      "amount": 7.9,
+      "notes": "VECCHIAMALGA - RISTORANT",
+      "externalId": "01a1926d-e6d3-7c04-a019-365b9aceda96",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_16aq19q",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-31",
+      "type": "CARD_SPEND",
+      "amount": 2,
+      "notes": "SICILTUR S.R.L.",
+      "externalId": "01a192d1-9661-7208-b7b6-d998c228d3f9",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_cg9vuz0",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-31",
+      "type": "CARD_SPEND",
+      "amount": 4,
+      "notes": "PASTICCERIA RAFFAELE",
+      "externalId": "01a192d6-bcb2-75e9-8321-e5fe9021e6c7",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_84uig8m",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-31",
+      "type": "CARD_SPEND",
+      "amount": 3.5,
+      "notes": "RYANAIR",
+      "externalId": "01a192e0-c2f9-7447-9beb-117be91b5400",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_s0s8n2m",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-01",
+      "type": "CASHBACK",
+      "amount": 14.89,
+      "notes": "Cash reward allocation e2042e11-c86c-485b-a80f-39292d87e41c for reservation: c6c7c296-47ca-4f73-b32d-a2fe3c9f268e",
+      "externalId": "01a194f1-96fe-7bec-904c-2dc6aa514dfd",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_hmutaxt",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-01",
+      "type": "RETURN",
+      "grossReturn": 16.97,
+      "taxAmount": 4.42,
+      "netReturn": 12.55,
+      "isReinvested": true,
+      "notes": "Interest payment for payout collection 01a19596-31e1-7891-8d0d-b8da1185ea91",
+      "externalId": "01a19598-f7b1-72d1-8696-5f428a185f9e",
+      "importProvider": "trade_republic",
+      "projectIds": [
+        "proj-1796239870545-t61mt"
+      ]
+    },
+    {
+      "id": "ntm_1793704955390_dsp6ge1",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-31",
+      "type": "CARD_SPEND",
+      "amount": 10.3,
+      "notes": "SumUp *EUROMARKET SAS DI",
+      "externalId": "01a1965f-c10d-7756-9a4c-71212063e513",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_aqddsgm",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-31",
+      "type": "CARD_SPEND",
+      "amount": 4,
+      "notes": "SumUp *ARGO SRL SEMPLIFIC",
+      "externalId": "01a196ad-dfce-7067-ae91-23a84448ae32",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_zqxkv38",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-02",
+      "type": "CARD_SPEND",
+      "amount": 2.5,
+      "notes": "SumUp *ARGO SRL SEMPLIFIC",
+      "externalId": "01a19b94-6965-720d-8200-040a4bc17627",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_lycvjlk",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-02",
+      "type": "CARD_SPEND",
+      "amount": 18.7,
+      "notes": "WWW.AMAZON.* BB9VL45U4",
+      "externalId": "01a19bc9-22c0-77a8-915e-5fd14caa2da1",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_27mcb5s",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-02",
+      "type": "CARD_SPEND",
+      "amount": 8.63,
+      "notes": "MAX FACTORY FASHION AN",
+      "externalId": "01a19c0b-d7c7-7c2a-afc5-6757e3f38f6d",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1793704955390_69ha4b4",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-02",
+      "type": "INVESTMENT",
+      "amount": 14.89,
+      "units": 0.087701,
+      "unitPrice": 169.78,
+      "notes": "Savings plan execution IE00BK5BQT80 Vanguard Funds PLC - Vanguard FTSE All-World UCITS ETF (USD) Accumulating, quantity: 0.087701",
+      "externalId": "31f5c103-ac5d-4119-a788-97cb10de2d70",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm-1794336439118-acge3o",
+      "entityId": "nte-1794336179602-ngd3jb",
+      "date": "2026-04-30",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "units": 0.86949,
+      "unitPrice": 25.739,
+      "amount": 22.38
+    },
+    {
+      "id": "ntm-1794336477910-601rd9",
+      "entityId": "nte-1794336179602-ngd3jb",
+      "date": "2026-04-30",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "units": 1.34814,
+      "unitPrice": 25.739,
+      "amount": 34.7
+    },
+    {
+      "id": "ntm-1794336528210-a0f3u1",
+      "entityId": "nte-1794336179602-ngd3jb",
+      "date": "2026-04-30",
+      "type": "TFR",
+      "units": 5.5884,
+      "unitPrice": 25.739,
+      "fee": 22,
+      "amount": 143.84
+    },
+    {
+      "id": "ntm-1794337051966-t4v064",
+      "entityId": "nte-1794336179602-ngd3jb",
+      "date": "2026-07-31",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "units": 2.449,
+      "unitPrice": 26.571,
+      "amount": 65.06
+    },
+    {
+      "id": "ntm-1794337075454-j1t7aw",
+      "entityId": "nte-1794336179602-ngd3jb",
+      "date": "2026-07-31",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "units": 1.58,
+      "unitPrice": 26.571,
+      "amount": 41.97
+    },
+    {
+      "id": "ntm-1794337094678-mr3rbt",
+      "entityId": "nte-1794336179602-ngd3jb",
+      "date": "2026-07-31",
+      "type": "TFR",
+      "units": 11.702,
+      "unitPrice": 26.571,
+      "amount": 310.94
+    },
+    {
+      "id": "ntm-1794337626258-gas3yy",
+      "entityId": "nte-1794336179602-ngd3jb",
+      "date": "2026-08-31",
+      "type": "custom_1794337575690_xq08",
+      "notes": "TFR Pregresso - Ditta F.lli Salvi",
+      "units": 557.476,
+      "unitPrice": 26.907,
+      "amount": 15000
+    },
+    {
+      "id": "ntm-1794337953246-hfmceh",
+      "entityId": "nte-1794336179602-ngd3jb",
+      "date": "2026-11-10",
+      "type": "VALUATION",
+      "units": 581.013,
+      "unitPrice": 26.659,
+      "valuation": 15489.23
+    },
+    {
+      "id": "ntm-1794338157137-t36i3t",
+      "entityId": "nte-1794336179602-ngd3jb",
+      "date": "2026-09-30",
+      "type": "VALUATION",
+      "units": 581.013,
+      "unitPrice": 26.576,
+      "valuation": 15441
+    },
+    {
+      "id": "ntm-1794338465002-veji5p",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-11-10",
+      "type": "VALUATION",
+      "valuation": 17674.99
+    },
+    {
+      "id": "ntm-1794858476396-b8dw2y",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "07/2026",
+      "units": 1.3,
+      "unitPrice": 43.505,
+      "amount": 56.63
+    },
+    {
+      "id": "ntm-1794858923047-npk16n",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "07/2026",
+      "units": 0.85,
+      "unitPrice": 43.505,
+      "amount": 36.81
+    },
+    {
+      "id": "ntm-1794859032478-dc34zh",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "TFR",
+      "notes": "07/2026",
+      "units": 4.5,
+      "unitPrice": 43.505,
+      "amount": 195.58
+    },
+    {
+      "id": "ntm-1794859100066-d9f2sx",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "08/2026",
+      "units": 1.3,
+      "unitPrice": 43.505,
+      "amount": 56.63
+    },
+    {
+      "id": "ntm-1794859137879-3f1gd7",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "08/2026",
+      "units": 0.85,
+      "unitPrice": 43.505,
+      "amount": 36.81
+    },
+    {
+      "id": "ntm-1794859178393-xggusq",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "TFR",
+      "notes": "08/2026",
+      "units": 4.5,
+      "unitPrice": 43.505,
+      "amount": 195.59
+    },
+    {
+      "id": "ntm-1794859264484-5dq5sp",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "EMPLOYER_CONTRIBUTION",
+      "notes": "09/2026",
+      "units": 1.3,
+      "unitPrice": 43.505,
+      "amount": 56.63
+    },
+    {
+      "id": "ntm-1794859292757-6acif5",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "EMPLOYEE_CONTRIBUTION",
+      "notes": "09/2026",
+      "units": 0.85,
+      "unitPrice": 43.505,
+      "amount": 36.81
+    },
+    {
+      "id": "ntm-1794859319621-vsv3gv",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "TFR",
+      "notes": "09/2026",
+      "units": 4.5,
+      "unitPrice": 43.505,
+      "amount": 195.59
+    },
+    {
+      "id": "ntm-1794859395132-w96ost",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-10-30",
+      "type": "custom_1794337575690_xq08",
+      "units": 120.95,
+      "unitPrice": 40.505,
+      "amount": 5262.03
+    },
+    {
+      "id": "ntm-1794859495732-twwqkm",
+      "entityId": "nte-1789581422431-jpe5y1",
+      "date": "2026-11-16",
+      "type": "VALUATION",
+      "valuation": 23804.02
+    },
+    {
+      "id": "ntm_1794898146865_65py25q",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-03",
+      "type": "CARD_SPEND",
+      "amount": 11.6,
+      "notes": "AUTOGRILL 7133",
+      "externalId": "01a1a198-8010-767f-959a-ca7fc131a09b",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_qo8boa2",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-03",
+      "type": "CARD_SPEND",
+      "amount": 4.4,
+      "notes": "SICILTUR S.R.L.",
+      "externalId": "01a1a1ec-5be4-73ae-bc0a-d5437291031a",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_9hd1cfe",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-04",
+      "type": "CARD_SPEND",
+      "amount": 32.38,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a1a680-8b5e-7360-b0ff-b2cdda54c976",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_5260brl",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-04",
+      "type": "CARD_SPEND",
+      "amount": 12.2,
+      "notes": "ITP SPA - A21",
+      "externalId": "01a1a6b1-0496-79ea-9ec0-40ec756a4eda",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_tqqgtfr",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-04",
+      "type": "CARD_SPEND",
+      "amount": 120,
+      "notes": "NEGRATI ROBERTO SRL",
+      "externalId": "01a1a6bd-76cc-7a32-bf0b-2e7093651525",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_xzo5guy",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-06",
+      "type": "CARD_SPEND",
+      "amount": 58.66,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a1b0d2-e73e-79d9-b25f-625952d347e1",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_nczpxg4",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-07",
+      "type": "CARD_SPEND",
+      "amount": 56.76,
+      "notes": "FARMACIA GUIDOTTI GIAN",
+      "externalId": "01a1b5bb-a636-7c9c-a713-e0513a808927",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_qifuvsw",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-07",
+      "type": "CARD_SPEND",
+      "amount": 69.04,
+      "notes": "PITTARELLO",
+      "externalId": "01a1b652-82b5-7252-8755-7a6f84273b5f",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_z9zatur",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-07",
+      "type": "CARD_SPEND",
+      "amount": 82.3,
+      "notes": "GALASSIA",
+      "externalId": "01a1b64d-61b5-75a3-bd61-5df50d79af1a",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_hxku7wu",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-07",
+      "type": "CARD_SPEND",
+      "amount": 28,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a1b6bc-64ba-7cb2-8c71-aa6b5a82d275",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_7ds8fo8",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-07",
+      "type": "DEPOSIT",
+      "amount": 200,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a1b798-022f-74fd-b84d-864edd28912c",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_hye2qt8",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-09",
+      "type": "CARD_SPEND",
+      "amount": 14.19,
+      "notes": "MAX FACTORY FASHION AN",
+      "externalId": "01a1bffe-2de7-7343-bd65-76e5ce82225e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_n1fgxtm",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-10",
+      "type": "CARD_SPEND",
+      "amount": 26.64,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a1c543-6590-7797-8a7c-4cec7086982f",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_mhfohsf",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-11",
+      "type": "CARD_SPEND",
+      "amount": 14.14,
+      "notes": "Temu.com",
+      "externalId": "01a1c9ef-1d8f-7926-99d6-9f5abfcda157",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_ah4h67c",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-11",
+      "type": "CARD_SPEND",
+      "amount": 43.37,
+      "notes": "IL GIGANTE 40",
+      "externalId": "01a1ca6e-a43c-7281-8bdd-8f1ae31498b4",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_fw3uh4s",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-11",
+      "type": "DEPOSIT",
+      "amount": 800,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a1caac-3377-702a-9dfc-86b6eff0f5c9",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_m99kkn8",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-13",
+      "type": "CARD_SPEND",
+      "amount": 51.73,
+      "notes": "PIACENZA PETROLI SPA",
+      "externalId": "01a1d4bf-c40e-79eb-ab02-a1e6908fd0b3",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_4fn9pn9",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-14",
+      "type": "custom_1790437221458_244j",
+      "amount": 700,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a1d743-eee2-7ffa-9ea6-29b3f202bd33",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_1rfjjgx",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-14",
+      "type": "CARD_SPEND",
+      "amount": 36.15,
+      "notes": "CASA DI CURA PRIVATA PIAC",
+      "externalId": "01a1d9f7-add0-7e9a-aa14-2bbba95df3d1",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_6trv4cw",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-14",
+      "type": "CARD_SPEND",
+      "amount": 92.06,
+      "notes": "00182 IL GIGANTE 40",
+      "externalId": "01a1da08-98da-7c4a-864f-dcb7fbce3b41",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_f40n0oh",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-14",
+      "type": "CARD_SPEND",
+      "amount": 71.07,
+      "notes": "PV1832",
+      "externalId": "01a1da4d-677c-73e5-b896-3b0ecb08b4a5",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_t7a7e6a",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-16",
+      "type": "CARD_SPEND",
+      "amount": 36,
+      "notes": "TURKISH KEBAB PIZZA",
+      "externalId": "01a1e427-8073-7ef2-b9c2-0df8d829d7cd",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_gg21ucm",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-16",
+      "type": "INVESTMENT",
+      "amount": 140,
+      "units": 6.023578,
+      "unitPrice": 23.242,
+      "notes": "Savings plan execution IE00BG47KH54 Vanguard Funds PLC - Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulating, quantity: 6.023578",
+      "externalId": "26abdd9f-4f5b-4f0f-931c-ca01d9a6bb55",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_5w464yc",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-16",
+      "type": "INVESTMENT",
+      "amount": 560,
+      "units": 3.320498,
+      "unitPrice": 168.6494,
+      "notes": "Savings plan execution IE00BK5BQT80 Vanguard Funds PLC - Vanguard FTSE All-World UCITS ETF (USD) Accumulating, quantity: 3.320498",
+      "externalId": "baf2f5e1-7c87-4044-9cc8-487175491dba",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1794898146865_o6yrocf",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-17",
+      "type": "DEPOSIT",
+      "amount": 1500,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a1e80f-2801-7698-b0eb-7fd49403fee3",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1795633928912_lwsa7pe",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-17",
+      "type": "CARD_SPEND",
+      "amount": 74.54,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a1e9cd-8ae6-7a72-acc3-1863b105c276",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1795633928912_177qtkr",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-18",
+      "type": "CARD_SPEND",
+      "amount": 33.95,
+      "notes": "FARMACIA GUIDOTTI GIAN",
+      "externalId": "01a1ee2e-bfa7-72e1-a435-380e1aabcc32",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1795633928912_hseifwo",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-23",
+      "type": "CARD_SPEND",
+      "amount": 32.99,
+      "notes": "DECATHLON ITALIA srl Unip",
+      "externalId": "01a207ad-4ffc-7c5a-a6f0-0e94354132b4",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796156630561_7ry4wwy",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-26",
+      "type": "CARD_SPEND",
+      "amount": 53.76,
+      "notes": "PIACENZA PETROLI SPA",
+      "externalId": "01a21782-cf63-7361-98fe-44d55484e81f",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796156630561_0d5kr3d",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-26",
+      "type": "CARD_SPEND",
+      "amount": 12.95,
+      "notes": "OVS",
+      "externalId": "01a217d8-edaa-771b-8f54-978fca8d0df0",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796156630561_9huz7jm",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-26",
+      "type": "CARD_SPEND",
+      "amount": 199,
+      "notes": "GALASSIA",
+      "externalId": "01a217d9-5608-77f3-8c76-613d8cd1462b",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796156630561_nk6kw29",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-26",
+      "type": "CARD_SPEND",
+      "amount": 17.49,
+      "notes": "WWW.AMAZON.* GH6MB6CE5",
+      "externalId": "01a2180b-b5c2-716c-b3c6-5518f8ef6a51",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796156630561_whvd8sq",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-28",
+      "type": "CARD_SPEND",
+      "amount": 127.55,
+      "notes": "AMAZON* ST05N6T45",
+      "externalId": "01a221c4-f44e-7272-a5da-75a0fdae9be1",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796156630561_n2r90gw",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-01",
+      "type": "CASHBACK",
+      "amount": 15,
+      "notes": "Cash reward allocation 618e6d6f-11f0-4190-839d-e9ae5c23d38e for reservation: 45d4e58f-24e4-40f4-87f8-24fe4dbc755b",
+      "externalId": "01a22eec-a58c-7519-a50e-8384d71ee633",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796156630561_oqfomdj",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-01",
+      "type": "RETURN",
+      "grossReturn": 18.2,
+      "taxAmount": 4.73,
+      "netReturn": 13.47,
+      "isReinvested": true,
+      "notes": "Interest payment for payout collection 01a2300f-94a4-757c-a8c6-3b2a29e02850",
+      "externalId": "01a2300f-b0dd-731b-8c5d-47763801ee2f",
+      "importProvider": "trade_republic",
+      "projectIds": [
+        "proj-1796239870545-t61mt"
+      ]
+    },
+    {
+      "id": "ntm_1796156630561_6rmld93",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-27",
+      "type": "CARD_SPEND",
+      "amount": 45.89,
+      "notes": "AMZN Mktp IT*BT1YB5FA5",
+      "externalId": "01a230d1-aee5-7ea5-80a2-4ce3444cd570",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796156630561_ro323kj",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-30",
+      "type": "CARD_SPEND",
+      "amount": 90,
+      "notes": "CENTRO AUTO SERVICE SAS",
+      "externalId": "01a23234-2bb2-7704-b732-5fce91b47519",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796239745491_ircxwe3",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-02",
+      "type": "INVESTMENT",
+      "amount": 3050,
+      "units": 20.202836,
+      "unitPrice": 150.9689,
+      "notes": "Savings plan execution LU0290358497 Xtrackers II - Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C, quantity: 20.202836",
+      "externalId": "3cd62a81-b74b-4338-a97d-c9ce3bf043da",
+      "importProvider": "trade_republic",
+      "projectIds": [
+        "proj-1796239870545-t61mt"
+      ]
+    },
+    {
+      "id": "ntm_1796239745491_0tj1me8",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-02",
+      "type": "CARD_SPEND",
+      "amount": 55,
+      "notes": "CSB SCACCHI",
+      "externalId": "01a2366a-3ac6-794f-88bc-550fbed07d6d",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796239745491_y4k4yug",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-02",
+      "type": "CARD_SPEND",
+      "amount": 33.2,
+      "notes": "FARMACIA COMUNALE PODENZA",
+      "externalId": "01a236cb-032c-7bf0-bc5a-abfd1fd94940",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796239745491_pjwlbz5",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-02",
+      "type": "CARD_SPEND",
+      "amount": 61.32,
+      "notes": "00182 IL GIGANTE 40",
+      "externalId": "01a236d5-e454-796c-abcc-bce740579c18",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796239745491_j5lylls",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-02",
+      "type": "CARD_SPEND",
+      "amount": 531.66,
+      "notes": "Genialloyd S.p.A",
+      "externalId": "01a236c1-a560-7170-941f-9f8c01f4b1a8",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796239745491_8c9uv79",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-02",
+      "type": "INVESTMENT",
+      "amount": 15,
+      "units": 0.08838,
+      "unitPrice": 169.7201,
+      "notes": "Savings plan execution IE00BK5BQT80 Vanguard Funds PLC - Vanguard FTSE All-World UCITS ETF (USD) Accumulating, quantity: 0.08838",
+      "externalId": "fb704a69-fd73-434c-9e73-16535dcae2c6",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_aakecpy",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-03",
+      "type": "CARD_SPEND",
+      "amount": 69.69,
+      "notes": "PIACENZA PETROLI SPA",
+      "externalId": "01a23bd0-2343-7c6f-99dd-69d10fbcb723",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_x12jm28",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-11-30",
+      "type": "CARD_SPEND",
+      "amount": 25.59,
+      "notes": "AMAZON* 1B3ZK7XN5",
+      "externalId": "01a24031-5e29-77a0-b030-ff382700ae3e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_jyw54hw",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-04",
+      "type": "CARD_SPEND",
+      "amount": 31.78,
+      "notes": "SPESA INTELLIGENTE SPA",
+      "externalId": "01a24154-3861-7004-87e9-58bf0389a8a8",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_2twopvm",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-06",
+      "type": "CARD_SPEND",
+      "amount": 14.3,
+      "notes": "ASPIT PIACENZA SUD   -",
+      "externalId": "01a24b70-0951-7d60-b19e-d8c31f85ceae",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_18zceh1",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-06",
+      "type": "CARD_SPEND",
+      "amount": 318,
+      "notes": "DONATELLO HOTELS",
+      "externalId": "01a24be4-cfdb-764b-8b67-1a5270245a9f",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_8nrgl6r",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-06",
+      "type": "CARD_SPEND",
+      "amount": 33,
+      "notes": "LA PIZZERIA DEL VAGABOND",
+      "externalId": "01a24be9-718f-7305-9d2c-b1339294d3e8",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_ghxv5c7",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-09",
+      "type": "CARD_SPEND",
+      "amount": 14.1,
+      "notes": "LIDL 360",
+      "externalId": "01a25ae6-12b5-7c30-be59-26fb97c87ad4",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_3i9poj8",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-09",
+      "type": "CARD_SPEND",
+      "amount": 14.3,
+      "notes": "ASPIT IMOLA          -",
+      "externalId": "01a25ab5-224e-7c7a-b01a-d2ccbb933eff",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_xjp68t9",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-09",
+      "type": "CARD_SPEND",
+      "amount": 39.4,
+      "notes": "ENI15503",
+      "externalId": "01a25afd-0502-7e89-9c45-a862114f8c2d",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_euw6e2p",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-09",
+      "type": "CARD_SPEND",
+      "amount": 72,
+      "notes": "LA PIZZERIA DEL VAGABOND",
+      "externalId": "01a25b24-cad9-78c4-a4da-182d3e371c9e",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1796927076294_4ln838t",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-10",
+      "type": "CARD_SPEND",
+      "amount": 28.69,
+      "notes": "MCDONALD'S",
+      "externalId": "01a25fc3-577e-73de-89f9-3b7f2769b557",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_idkdm7u",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-11",
+      "type": "CARD_SPEND",
+      "amount": 20,
+      "notes": "CSB SCACCHI",
+      "externalId": "01a2649a-c7a6-7704-a9f1-5671dae930e1",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_iibtr1m",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-12",
+      "type": "CARD_SPEND",
+      "amount": 43.95,
+      "notes": "OVS 270 PIACENZA",
+      "externalId": "01a26aa7-b8fc-7be6-bf8c-7053c928348a",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_xw2rrr0",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-12",
+      "type": "CARD_SPEND",
+      "amount": 37.9,
+      "notes": "AMZN Mktp IT*4C8FL3VJ5",
+      "externalId": "01a26995-5c02-7859-a9fa-61ffe5e74ca8",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_lqr5ref",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-12",
+      "type": "CARD_SPEND",
+      "amount": 36.15,
+      "notes": "CASA DI CURA PRIVATA PIAC",
+      "externalId": "01a269f5-98ab-7332-b594-c0627acf508b",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_et0lw8x",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-12",
+      "type": "CARD_SPEND",
+      "amount": 16.09,
+      "notes": "GALASSIA",
+      "externalId": "01a26a42-600d-787a-8371-a41b07e42918",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_m69se84",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-13",
+      "type": "CARD_SPEND",
+      "amount": 152.67,
+      "notes": "WORLDPAY PAGOPA",
+      "externalId": "01a26ef5-4920-73c6-8f7c-f4bfed110fd3",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_1xf43kh",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-13",
+      "type": "CARD_SPEND",
+      "amount": 23,
+      "notes": "OPENAI* CHATGPT SUBSCR",
+      "externalId": "01a26e83-861f-7846-a950-b296f0ff8ffa",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_qwseu4e",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-14",
+      "type": "DEPOSIT",
+      "amount": 700,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a271c3-120c-7723-91ed-a6d3cbf99bd7",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_kfuv097",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-16",
+      "type": "INVESTMENT",
+      "amount": 140,
+      "units": 5.927682,
+      "unitPrice": 23.618,
+      "notes": "Savings plan execution IE00BG47KH54 Vanguard Funds PLC - Vanguard Global Aggregate Bond UCITS ETF EUR Hedged Accumulating, quantity: 5.927682",
+      "externalId": "13e4f877-69ee-42ae-a89c-2fdf4bc4377d",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797626391959_gsejnv7",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-16",
+      "type": "INVESTMENT",
+      "amount": 560,
+      "units": 3.463374,
+      "unitPrice": 161.692,
+      "notes": "Savings plan execution IE00BK5BQT80 Vanguard Funds PLC - Vanguard FTSE All-World UCITS ETF (USD) Accumulating, quantity: 3.463374",
+      "externalId": "6162799e-908a-4fff-8ca1-cead8d09d9d5",
+      "importProvider": "trade_republic"
+    },
+    {
+      "id": "ntm_1797798930225_puls4e6",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-20",
+      "type": "DEPOSIT",
+      "amount": 440,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a2946c-0d84-775b-a79f-adeb40b027c5",
+      "importProvider": "trade_republic",
+      "projectIds": [
+        "proj-1793133331414-mnkpk"
+      ],
+      "potAllocations": [
+        {
+          "potId": "pot-1797799658610-uoottk",
+          "amount": 440
+        }
+      ]
+    },
+    {
+      "id": "ntm_1797798930225_ehgajj7",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-20",
+      "type": "DEPOSIT",
+      "amount": 500,
+      "notes": "Incoming transfer from GARZIA FRANCESCO E LO BIANCO VANIA (IT60L0301503200000004364400)",
+      "externalId": "01a29506-3a89-7c54-90dd-48050a5ac02e",
+      "importProvider": "trade_republic"
+    }
+  ],
+  "nonTickerMovementTypes": [
+    {
+      "id": "EMPLOYEE_CONTRIBUTION",
+      "name": "Quota Lavoratore",
+      "direction": "INFLOW",
+      "isDefault": true,
+      "order": 2
+    },
+    {
+      "id": "EMPLOYER_CONTRIBUTION",
+      "name": "Quota Datore di Lavoro",
+      "direction": "INFLOW",
+      "isDefault": true,
+      "order": 1
+    },
+    {
+      "id": "TFR",
+      "name": "Quota TFR Versata",
+      "direction": "INFLOW",
+      "isDefault": true,
+      "order": 3
+    },
+    {
+      "id": "DEPOSIT",
+      "name": "Versamento / Deposito",
+      "direction": "INFLOW",
+      "isDefault": true,
+      "order": 4
+    },
+    {
+      "id": "OTHER_INFLOW",
+      "name": "Altro Flusso in Entrata",
+      "direction": "INFLOW",
+      "isDefault": true,
+      "order": 5
+    },
+    {
+      "id": "WITHDRAWAL",
+      "name": "Prelievo / Riscatto / Anticipazione",
+      "direction": "OUTFLOW",
+      "isDefault": true,
+      "order": 8
+    },
+    {
+      "id": "OTHER_OUTFLOW",
+      "name": "Altro Flusso in Uscita",
+      "direction": "OUTFLOW",
+      "isDefault": true,
+      "order": 9
+    },
+    {
+      "id": "custom_1789634652612_9mg6",
+      "name": "Uscita",
+      "direction": "OUTFLOW",
+      "isDefault": false,
+      "order": 6
+    },
+    {
+      "id": "custom_1789634663732_iil6",
+      "name": "Investimento",
+      "direction": "OUTFLOW",
+      "isDefault": false,
+      "order": 7
+    },
+    {
+      "id": "DIVESTMENT",
+      "name": "Disinvestimento / Vendita Titoli",
+      "direction": "INFLOW",
+      "isDefault": true,
+      "order": 5
+    },
+    {
+      "id": "CASHBACK",
+      "name": "Saveback / Cashback",
+      "direction": "INFLOW",
+      "isDefault": true,
+      "order": 6
+    },
+    {
+      "id": "INVESTMENT",
+      "name": "Investimento / Acquisto Titoli",
+      "direction": "OUTFLOW",
+      "isDefault": true,
+      "order": 9
+    },
+    {
+      "id": "CARD_SPEND",
+      "name": "Spesa con Carta",
+      "direction": "OUTFLOW",
+      "isDefault": true,
+      "order": 10
+    },
+    {
+      "id": "FEE",
+      "name": "Canone / Spese di Gestione",
+      "direction": "OUTFLOW",
+      "isDefault": true,
+      "order": 11
+    },
+    {
+      "id": "custom_1790434949054_py39",
+      "name": "Versamento Fondo Emergenza",
+      "direction": "INFLOW",
+      "isDefault": false,
+      "order": 7
+    },
+    {
+      "id": "custom_1790437221458_244j",
+      "name": "Versamento PAC",
+      "direction": "INFLOW",
+      "isDefault": false,
+      "order": 8
+    },
+    {
+      "id": "STAMP_DUTY_PORTFOLIO",
+      "name": "Imposta di Bollo (Portafoglio Titoli)",
+      "direction": "OUTFLOW",
+      "isDefault": true,
+      "order": 11
+    },
+    {
+      "id": "STAMP_DUTY_CASH",
+      "name": "Imposta di Bollo (Liquidità / Conto)",
+      "direction": "OUTFLOW",
+      "isDefault": true,
+      "order": 12
+    },
+    {
+      "id": "custom_1794337575690_xq08",
+      "name": "Quota TFR Pregressa",
+      "direction": "INFLOW",
+      "isDefault": false,
+      "order": 9
+    }
+  ],
+  "nonTickerProjects": [
+    {
+      "id": "proj-1793133331414-mnkpk",
+      "name": "Cresima Tommaso",
+      "description": "Maggio 2026",
+      "color": "#10b981",
+      "isArchived": false,
+      "createdAt": "2026-10-27T20:35:31.414Z"
+    },
+    {
+      "id": "proj-1796239870545-t61mt",
+      "name": "Fondo Emergenza",
+      "color": "#6366f1",
+      "isArchived": false,
+      "createdAt": "2026-12-02T19:31:10.545Z"
+    }
+  ],
+  "cashPots": [
+    {
+      "id": "pot-1797799521199-bssn6i",
+      "entityId": "nte-1789734894102-158rom",
+      "name": "Interessi netti",
+      "description": "Accumulatore dei rendimenti netti effettivamente accreditati",
+      "type": "YIELD_ACCUMULATOR",
+      "currency": "EUR",
+      "color": "#6366f1",
+      "icon": "trending",
+      "autoRules": {
+        "includeReturns": true
+      },
+      "createdAt": "2026-12-20T20:45:21.199Z",
+      "effectiveDate": "2026-12-02"
+    },
+    {
+      "id": "pot-1797799658610-uoottk",
+      "entityId": "nte-1789734894102-158rom",
+      "name": "Cresima Tommaso",
+      "type": "PROJECT_POT",
+      "currency": "EUR",
+      "color": "#8b5cf6",
+      "targetGoalAmount": 1000,
+      "targetDate": "2027-05-22",
+      "createdAt": "2026-12-20T20:47:38.610Z",
+      "effectiveDate": "2026-10-21"
+    },
+    {
+      "id": "pot-1797800979620-zszc15",
+      "entityId": "nte-1789734894102-158rom",
+      "name": "Fondo emergenza liquido",
+      "type": "PROJECT_POT",
+      "currency": "EUR",
+      "color": "#10b981",
+      "createdAt": "2026-12-20T21:09:39.620Z",
+      "effectiveDate": "2026-08-05"
+    }
+  ],
+  "cashAllocationEvents": [
+    {
+      "id": "cev-1797799658610-a92xqj",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-10-21",
+      "type": "INITIAL_ALLOCATION",
+      "amount": 440,
+      "sourcePotId": "FREE_CASH",
+      "targetPotId": "pot-1797799658610-uoottk",
+      "notes": "Accantonamento iniziale",
+      "createdAt": "2026-12-20T20:47:38.610Z"
+    },
+    {
+      "id": "cev-1797800979620-u1fzbl",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-08-05",
+      "type": "INITIAL_ALLOCATION",
+      "amount": 100,
+      "sourcePotId": "FREE_CASH",
+      "targetPotId": "pot-1797800979620-zszc15",
+      "notes": "Accantonamento iniziale",
+      "createdAt": "2026-12-20T21:09:39.620Z"
+    },
+    {
+      "id": "cev-1797801317222-8qzu29",
+      "entityId": "nte-1789734894102-158rom",
+      "date": "2026-12-02",
+      "type": "REALLOCATE",
+      "amount": 2900,
+      "sourcePotId": "pot-1797800979620-zszc15",
+      "targetPotId": "FREE_CASH",
+      "createdAt": "2026-12-20T21:15:17.222Z"
+    }
+  ],
+  "savebackPrograms": [
+    {
+      "id": "sb-1797884107835-i35idj",
+      "entityId": "nte-1789734894102-158rom",
+      "name": "s1",
+      "ratePct": 1,
+      "capPerPeriod": 15,
+      "periodicity": "MONTHLY",
+      "eligibleMovementTypes": [
+        "CARD_SPEND"
+      ],
+      "rewardMovementTypes": [
+        "CASHBACK"
+      ],
+      "rewardNoteKeywords": [],
+      "payoutTiming": "NEXT_PERIOD",
+      "payoutDayStart": 2,
+      "roundingRule": "NONE",
+      "excludedNoteKeywords": [],
+      "destination": "REINVESTED_PORTFOLIO",
+      "reconciledPortfolioId": "port-70j5ubj",
+      "reconciledSymbol": "VWCE.DE",
+      "activeFrom": "2026-09-01",
+      "isActive": true,
+      "createdAt": "2026-12-21T20:15:07.835Z"
+    },
+    {
+      "id": "sb-1797884683488-63udca",
+      "entityId": "nte-1789734894102-158rom",
+      "name": "s1",
+      "ratePct": 1,
+      "capPerPeriod": 15,
+      "periodicity": "MONTHLY",
+      "eligibleMovementTypes": [
+        "CARD_SPEND"
+      ],
+      "rewardMovementTypes": [
+        "CASHBACK"
+      ],
+      "rewardNoteKeywords": [],
+      "payoutTiming": "NEXT_PERIOD",
+      "payoutDayStart": 2,
+      "roundingRule": "NONE",
+      "excludedNoteKeywords": [],
+      "destination": "REINVESTED_PORTFOLIO",
+      "reconciledPortfolioId": "port-70j5ubj",
+      "reconciledSymbol": "VAGF.DE",
+      "activeFrom": "2026-08-01",
+      "activeTo": "2026-08-31",
+      "isActive": true,
+      "createdAt": "2026-12-21T20:24:43.488Z"
+    }
+  ],
+}

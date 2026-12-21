@@ -33,7 +33,8 @@ import {
   Calendar,
   ExternalLink,
   AlertCircle,
-  Layers
+  Layers,
+  GripVertical
 } from 'lucide-react';
 import {
   CashAllocationEvent,
@@ -50,7 +51,8 @@ import {
   CashCoverageStatus,
   EntityCashAllocationSummary,
   buildCashAllocationTimeline,
-  isEntityCashAllocationCompatible
+  isEntityCashAllocationCompatible,
+  sortCashPots
 } from '../utils/cashAllocation.ts';
 import { formatCurrency } from '../App.tsx';
 import { formatDateString } from '../utils.ts';
@@ -74,6 +76,7 @@ interface CashAllocationSectionProps {
   onOpenModal: (mode: CashModalMode) => void;
   onSelectEntity: (entityId: string) => void;
   onEditMovement: (movement: NonTickerMovement) => void;
+  onReorderPots?: (entityId: string, orderedPotIds: string[]) => Promise<void>;
   selectedCurrency: string;
   t: LanguagePhrases;
   lang: string;
@@ -148,7 +151,7 @@ const CashAllocationHistoryChart: React.FC<CashAllocationHistoryChartProps> = ({
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
   const entityPots = useMemo(
-    () => cashPots.filter(p => p.entityId === entity.id && !p.isArchived),
+    () => sortCashPots(cashPots.filter(p => p.entityId === entity.id && !p.isArchived)),
     [cashPots, entity.id]
   );
 
@@ -465,6 +468,19 @@ const CashAllocationHistoryChart: React.FC<CashAllocationHistoryChartProps> = ({
                   strokeWidth="1.5"
                 />
               )}
+              {entityPots
+                .filter(pot => visiblePotIds.includes(pot.id))
+                .map(pot => (
+                  <circle
+                    key={`dot-${pot.id}`}
+                    cx={getX(hoverIdx)}
+                    cy={getY(hovered.potBalances[pot.id] || 0)}
+                    r="3.5"
+                    fill={pot.color || '#6366f1'}
+                    stroke="#0f172a"
+                    strokeWidth="1.5"
+                  />
+                ))}
             </g>
           )}
 
@@ -482,6 +498,7 @@ const CashAllocationHistoryChart: React.FC<CashAllocationHistoryChartProps> = ({
                 height={plotH}
                 fill="transparent"
                 onMouseEnter={() => setHoverIdx(idx)}
+                onClick={() => setHoverIdx(idx)}
               />
             );
           })}
@@ -491,16 +508,42 @@ const CashAllocationHistoryChart: React.FC<CashAllocationHistoryChartProps> = ({
         {hovered && (
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-[11px] font-mono">
             <span className="font-bold text-white">{formatDateString(hovered.date, lang)}</span>
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sky-300">
-                Saldo: <strong>{formatCurrency(hovered.actualCashBalance, currency)}</strong>
-              </span>
-              <span className="text-emerald-300">
-                Protetta: <strong>{formatCurrency(hovered.protectedCash, currency)}</strong>
-              </span>
-              <span className={hovered.isDeficit ? 'text-rose-400' : 'text-amber-300'}>
-                Libera: <strong>{formatCurrency(hovered.freeCashRaw, currency)}</strong>
-              </span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              {showActual && (
+                <span className="text-sky-300 flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-sky-400 shrink-0" />
+                  <span>Saldo: <strong>{formatCurrency(hovered.actualCashBalance, currency)}</strong></span>
+                </span>
+              )}
+              {showProtected && (
+                <span className="text-emerald-300 flex items-center gap-1">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                  <span>Protetta: <strong>{formatCurrency(hovered.protectedCash, currency)}</strong></span>
+                </span>
+              )}
+              {showFree && (
+                <span className={`${hovered.isDeficit ? 'text-rose-400' : 'text-amber-300'} flex items-center gap-1`}>
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${hovered.isDeficit ? 'bg-rose-400' : 'bg-amber-400'}`}
+                  />
+                  <span>Libera: <strong>{formatCurrency(hovered.freeCashRaw, currency)}</strong></span>
+                </span>
+              )}
+              {entityPots
+                .filter(pot => visiblePotIds.includes(pot.id))
+                .map(pot => (
+                  <span key={`tip-${pot.id}`} className="text-slate-200 flex items-center gap-1">
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: pot.color || '#6366f1' }}
+                    />
+                    <span className="max-w-[140px] truncate">{pot.name}:</span>
+                    <strong>{formatCurrency(hovered.potBalances[pot.id] || 0, currency)}</strong>
+                  </span>
+                ))}
+              {!showActual && !showProtected && !showFree && entityPots.filter(p => visiblePotIds.includes(p.id)).length === 0 && (
+                <span className="text-slate-500 font-sans">Nessuna linea abilitata</span>
+              )}
               {hovered.isDeficit && (
                 <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 font-sans font-bold">
                   Deficit: {formatCurrency(hovered.coverageDeficit, currency)}
@@ -558,11 +601,14 @@ export const CashAllocationSection: React.FC<CashAllocationSectionProps> = ({
   onOpenModal,
   onSelectEntity,
   onEditMovement,
+  onReorderPots,
   selectedCurrency,
   t,
   lang
 }) => {
   const [chartExpanded, setChartExpanded] = useState(false);
+  const [draggedPotId, setDraggedPotId] = useState<string | null>(null);
+  const [dragOverPotId, setDragOverPotId] = useState<string | null>(null);
 
   const isAllMode = selectedEntityId === 'ALL';
   const currentEntity = useMemo(
@@ -1073,18 +1119,70 @@ export const CashAllocationSection: React.FC<CashAllocationSectionProps> = ({
                 const { pot, amount, effectiveCoverage, shortfall, goalProgressPct, lastActivityDate } = ps;
                 const linkedProject = pot.projectId ? projects.find(p => p.id === pot.projectId) : null;
                 const hasPotShortfall = shortfall !== null && shortfall > 0.005;
+                const canReorder = Boolean(onReorderPots && singleSummary.pots.length > 1);
+                const isDragged = draggedPotId === pot.id;
+                const isDragOver = dragOverPotId === pot.id && draggedPotId !== pot.id;
+
+                const handleDropOnPot = async (e: React.DragEvent) => {
+                  e.preventDefault();
+                  setDragOverPotId(null);
+                  const sourceId = draggedPotId || e.dataTransfer.getData('text/plain');
+                  setDraggedPotId(null);
+                  if (!onReorderPots || !sourceId || sourceId === pot.id) return;
+                  const ids = singleSummary.pots.map(p => p.pot.id);
+                  const fromIdx = ids.indexOf(sourceId);
+                  const toIdx = ids.indexOf(pot.id);
+                  if (fromIdx === -1 || toIdx === -1) return;
+                  const nextIds = [...ids];
+                  const [moved] = nextIds.splice(fromIdx, 1);
+                  nextIds.splice(toIdx, 0, moved);
+                  await onReorderPots(currentEntity.id, nextIds);
+                };
 
                 return (
                   <div
                     key={pot.id}
+                    draggable={canReorder}
+                    onDragStart={e => {
+                      if (!canReorder) return;
+                      setDraggedPotId(pot.id);
+                      e.dataTransfer.effectAllowed = 'move';
+                      e.dataTransfer.setData('text/plain', pot.id);
+                    }}
+                    onDragOver={e => {
+                      if (!canReorder || !draggedPotId || draggedPotId === pot.id) return;
+                      e.preventDefault();
+                      e.dataTransfer.dropEffect = 'move';
+                      setDragOverPotId(pot.id);
+                    }}
+                    onDragLeave={() => {
+                      if (dragOverPotId === pot.id) setDragOverPotId(null);
+                    }}
+                    onDrop={handleDropOnPot}
+                    onDragEnd={() => {
+                      setDraggedPotId(null);
+                      setDragOverPotId(null);
+                    }}
                     className={`p-4 bg-slate-950/60 border rounded-2xl flex flex-col justify-between gap-3 transition ${
-                      hasPotShortfall ? 'border-rose-500/40' : 'border-slate-800/80 hover:border-slate-700'
-                    }`}
+                      isDragOver
+                        ? 'border-emerald-400 ring-2 ring-emerald-500/30'
+                        : hasPotShortfall
+                        ? 'border-rose-500/40'
+                        : 'border-slate-800/80 hover:border-slate-700'
+                    } ${isDragged ? 'opacity-50' : ''}`}
                   >
                     <div className="space-y-2.5">
                       {/* Top row */}
                       <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex items-center gap-2 min-w-0">
+                          {canReorder && (
+                            <span
+                              className="text-slate-600 hover:text-slate-300 cursor-grab active:cursor-grabbing shrink-0 -ml-1"
+                              title="Trascina per riordinare"
+                            >
+                              <GripVertical className="w-3.5 h-3.5" />
+                            </span>
+                          )}
                           <div
                             className="p-2 rounded-xl border shrink-0"
                             style={{

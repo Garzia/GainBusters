@@ -30,7 +30,9 @@ import {
   Sparkles,
   Info,
   FolderKanban,
-  Sliders
+  Sliders,
+  ArrowUp,
+  ArrowDown
 } from 'lucide-react';
 import {
   CashAllocationEvent,
@@ -44,10 +46,15 @@ import {
   SavebackProgramConfig
 } from '../types.ts';
 import {
+  AllocationHistoryOrigin,
+  AllocationHistoryOriginFilter,
   EntityCashAllocationSummary,
+  buildEntityAllocationHistoryEntries,
   calculateEntityCashAllocation,
   generateCashId,
+  reorderEntityCashPots,
   roundMoney,
+  sortCashPots,
   validateReallocation
 } from '../utils/cashAllocation.ts';
 import { ModalPortal } from './ModalPortal.tsx';
@@ -206,8 +213,11 @@ export const CashAllocationModals: React.FC<CashAllocationModalsProps> = ({
     return (
       <HistoryModal
         entity={entity}
-        pots={cashPots.filter(p => p.entityId === entity.id)}
+        pots={sortCashPots(cashPots.filter(p => p.entityId === entity.id))}
         events={cashEvents.filter(ev => ev.entityId === entity.id)}
+        movements={movements.filter(m => m.entityId === entity.id)}
+        movementTypeConfigs={movementTypeConfigs}
+        summary={summary}
         initialFilterPotId={mode.filterPotId}
         db={db}
         onSaveDb={onSaveDb}
@@ -222,7 +232,7 @@ export const CashAllocationModals: React.FC<CashAllocationModalsProps> = ({
       <ManagePotsModal
         entity={entity}
         summary={summary}
-        allEntityPots={cashPots.filter(p => p.entityId === entity.id)}
+        allEntityPots={sortCashPots(cashPots.filter(p => p.entityId === entity.id))}
         projects={projects}
         db={db}
         onSaveDb={onSaveDb}
@@ -794,6 +804,14 @@ const PotFormModal: React.FC<{
       }
     } else {
       const potId = generateCashId('pot');
+      const existingEntityPots = (db.cashPots || []).filter(p => p.entityId === entity.id);
+      const maxOrder = existingEntityPots.reduce((max, p, idx) => {
+        const val =
+          p.displayOrder !== undefined && p.displayOrder !== null && !isNaN(Number(p.displayOrder))
+            ? Number(p.displayOrder)
+            : idx;
+        return Math.max(max, val);
+      }, -1);
       const newPot: CashPot = {
         id: potId,
         entityId: entity.id,
@@ -808,6 +826,7 @@ const PotFormModal: React.FC<{
         projectId: projectId || undefined,
         autoRules,
         priority: parsedPriority !== undefined && !isNaN(parsedPriority) ? parsedPriority : undefined,
+        displayOrder: maxOrder + 1,
         createdAt: nowIso,
         effectiveDate
       };
@@ -1345,30 +1364,93 @@ const ReallocateModal: React.FC<{
 };
 
 /* ================= 4. ALLOCATION EVENTS HISTORY ================= */
+const getOriginBadge = (origin: AllocationHistoryOrigin): { label: string; className: string } => {
+  switch (origin) {
+    case 'AUTO_YIELD':
+      return {
+        label: 'Auto rendimenti',
+        className: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+      };
+    case 'AUTO_PROJECT':
+      return {
+        label: 'Auto progetto',
+        className: 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+      };
+    case 'MANUAL':
+      return {
+        label: 'Ripartizione movimento',
+        className: 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+      };
+    default:
+      return {
+        label: 'Evento manuale',
+        className: 'bg-violet-500/15 text-violet-300 border-violet-500/30'
+      };
+  }
+};
+
 const HistoryModal: React.FC<{
   entity: NonTickerEntity;
   pots: CashPot[];
   events: CashAllocationEvent[];
+  movements: NonTickerMovement[];
+  movementTypeConfigs: NonTickerMovementTypeConfig[];
+  summary: EntityCashAllocationSummary;
   initialFilterPotId?: string;
   db: DBState;
   onSaveDb: (updatedDb: DBState) => Promise<void>;
   onClose: () => void;
   lang: string;
-}> = ({ entity, pots, events, initialFilterPotId, db, onSaveDb, onClose, lang }) => {
+}> = ({
+  entity,
+  pots,
+  events,
+  movements,
+  movementTypeConfigs,
+  summary,
+  initialFilterPotId,
+  db,
+  onSaveDb,
+  onClose,
+  lang
+}) => {
   const currency = entity.currency || 'EUR';
   const [filterPotId, setFilterPotId] = useState<string>(initialFilterPotId || 'ALL');
+  const [originFilter, setOriginFilter] = useState<AllocationHistoryOriginFilter>('ALL');
 
   const getPotName = (id?: string) => {
     if (!id) return '—';
     if (id === 'FREE_CASH') return 'Liquidità libera';
-    return pots.find(p => p.id === id)?.name || id;
+    const found = pots.find(p => p.id === id);
+    if (!found) return 'Salvadanaio rimosso';
+    return found.isArchived ? `${found.name} (archiviato)` : found.name;
   };
 
-  const filtered = [...events]
-    .filter(ev =>
-      filterPotId === 'ALL' ? true : ev.sourcePotId === filterPotId || ev.targetPotId === filterPotId
-    )
-    .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || ''));
+  const getMovementTypeLabel = (type?: NonTickerMovement['type']) => {
+    if (!type) return 'Movimento';
+    if (type === 'RETURN') return 'Rendimento netto';
+    if (type === 'VALUATION') return 'Rilevazione saldo';
+    return movementTypeConfigs.find(c => c.id === type)?.name || type;
+  };
+
+  const filtered = useMemo(
+    () =>
+      buildEntityAllocationHistoryEntries({
+        entityId: entity.id,
+        events,
+        movements,
+        summary,
+        filterPotId,
+        originFilter
+      }),
+    [entity.id, events, movements, summary, filterPotId, originFilter]
+  );
+
+  const eventCount = useMemo(
+    () => filtered.filter(e => !e.isDerivedFromMovement).length,
+    [filtered]
+  );
+  const movementCount = filtered.length - eventCount;
 
   const handleDeleteEvent = async (eventId: string) => {
     await onSaveDb({
@@ -1384,13 +1466,15 @@ const HistoryModal: React.FC<{
         dir={lang === 'ar' ? 'rtl' : 'ltr'}
         onClick={e => e.target === e.currentTarget && onClose()}
       >
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl max-w-3xl w-full max-h-[calc(100vh-2rem)] flex flex-col space-y-4">
+        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl max-w-4xl w-full max-h-[calc(100vh-2rem)] flex flex-col space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <div className="flex items-center gap-2">
               <History className="w-5 h-5 text-violet-400" />
               <div>
                 <h3 className="font-extrabold text-base text-white">Storico allocazioni virtuali</h3>
-                <p className="text-[11px] text-slate-400">{entity.name} — {filtered.length} eventi</p>
+                <p className="text-[11px] text-slate-400">
+                  {entity.name} — {filtered.length} variazioni ({eventCount} eventi · {movementCount} da movimenti)
+                </p>
               </div>
             </div>
             <button
@@ -1402,34 +1486,68 @@ const HistoryModal: React.FC<{
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-xs">
-            <span className="text-slate-400 font-semibold">Filtra salvadanaio:</span>
-            <select
-              value={filterPotId}
-              onChange={e => setFilterPotId(e.target.value)}
-              className="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-white"
-            >
-              <option value="ALL">Tutti i comparti</option>
-              <option value="FREE_CASH">Liquidità libera</option>
-              {pots.map(p => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="text-slate-400 font-semibold">Salvadanaio:</span>
+              <select
+                value={filterPotId}
+                onChange={e => setFilterPotId(e.target.value)}
+                className="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-white"
+              >
+                <option value="ALL">Tutti i comparti</option>
+                <option value="FREE_CASH">Liquidità libera</option>
+                {pots.map(p => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}{p.isArchived ? ' (archiviato)' : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="text-slate-400 font-semibold">Origine:</span>
+              <select
+                value={originFilter}
+                onChange={e => setOriginFilter(e.target.value as AllocationHistoryOriginFilter)}
+                className="bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl text-white"
+              >
+                <option value="ALL">Tutte le origini</option>
+                <option value="EVENTS">Solo eventi salvadanaio</option>
+                <option value="MOVEMENTS">Solo da movimenti</option>
+              </select>
+            </div>
+
+            {filterPotId !== 'ALL' && (
+              <button
+                type="button"
+                onClick={() => setFilterPotId('ALL')}
+                className="ml-auto px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-slate-200 cursor-pointer"
+              >
+                Mostra tutti i comparti
+              </button>
+            )}
           </div>
+
+          {filterPotId !== 'ALL' && (
+            <div className="px-3 py-2 rounded-xl bg-indigo-950/30 border border-indigo-500/30 text-[11px] text-indigo-200 flex items-center gap-2">
+              <Info className="w-3.5 h-3.5 shrink-0 text-indigo-400" />
+              <span>
+                Vista filtrata sul comparto <strong>{getPotName(filterPotId)}</strong>: gli eventi relativi ad altri salvadanai sono nascosti.
+              </span>
+            </div>
+          )}
 
           <div className="overflow-auto custom-scrollbar border border-slate-800 rounded-2xl flex-1">
             {filtered.length === 0 ? (
               <div className="p-8 text-center text-xs text-slate-500">
-                Nessun evento di allocazione registrato.
+                Nessuna variazione di allocazione trovata con i filtri selezionati.
               </div>
             ) : (
               <table className="w-full text-left text-xs border-collapse">
-                <thead className="bg-slate-950 text-[10px] uppercase font-mono text-slate-400 sticky top-0">
+                <thead className="bg-slate-950 text-[10px] uppercase font-mono text-slate-400 sticky top-0 z-10">
                   <tr className="border-b border-slate-800">
                     <th className="py-2 px-3">Data</th>
-                    <th className="py-2 px-3">Evento</th>
+                    <th className="py-2 px-3">Tipo / Origine</th>
                     <th className="py-2 px-3">Da → A</th>
                     <th className="py-2 px-3 text-right">Importo</th>
                     <th className="py-2 px-3">Note</th>
@@ -1437,43 +1555,98 @@ const HistoryModal: React.FC<{
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/50">
-                  {filtered.map(ev => (
-                    <tr key={ev.id} className="hover:bg-slate-800/30">
-                      <td className="py-2 px-3 font-mono whitespace-nowrap text-slate-300">
-                        {formatDateString(ev.date, lang)}
-                      </td>
-                      <td className="py-2 px-3 whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">
-                          {getEventTypeLabel(ev.type)}
-                        </span>
-                      </td>
-                      <td className="py-2 px-3 text-slate-300 whitespace-nowrap">
-                        {ev.type === 'TARGET_ADJUSTMENT'
-                          ? getPotName(ev.targetPotId)
-                          : `${getPotName(ev.sourcePotId)} → ${getPotName(ev.targetPotId)}`}
-                      </td>
-                      <td className="py-2 px-3 text-right font-mono font-bold text-emerald-400 whitespace-nowrap">
-                        {formatCurrency(ev.amount, currency)}
-                      </td>
-                      <td className="py-2 px-3 text-slate-400 max-w-[180px] truncate" title={ev.notes}>
-                        {ev.notes || '—'}
-                      </td>
-                      <td className="py-2 px-3 text-right">
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteEvent(ev.id)}
-                          className="p-1 text-slate-500 hover:text-rose-400 rounded hover:bg-rose-950/30 cursor-pointer"
-                          title="Rimuovi evento"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
+                  {filtered.map(entry => {
+                    const badge = getOriginBadge(entry.origin);
+                    const primaryLabel = entry.isDerivedFromMovement
+                      ? getMovementTypeLabel(entry.movementType)
+                      : entry.eventType
+                      ? getEventTypeLabel(entry.eventType)
+                      : 'Evento';
+
+                    let flowText = '—';
+                    if (entry.eventType === 'TARGET_ADJUSTMENT') {
+                      flowText = getPotName(entry.targetPotId);
+                    } else if (entry.isDerivedFromMovement) {
+                      if (entry.direction === 'IN') {
+                        const srcLabel = entry.origin === 'AUTO_YIELD' ? 'Rendimento netto' : 'Movimento in entrata';
+                        flowText = `${srcLabel} → ${getPotName(entry.targetPotId)}`;
+                      } else {
+                        flowText = `${getPotName(entry.sourcePotId)} → Movimento in uscita`;
+                      }
+                    } else {
+                      flowText = `${getPotName(entry.sourcePotId)} → ${getPotName(entry.targetPotId)}`;
+                    }
+
+                    let amountDisplay = formatCurrency(entry.amount, currency);
+                    let amountClass = 'text-sky-300';
+                    if (entry.direction === 'TARGET') {
+                      amountDisplay = `Soglia: ${formatCurrency(entry.amount, currency)}`;
+                      amountClass = 'text-violet-300';
+                    } else if (entry.signedDelta > 0) {
+                      amountDisplay = `+${formatCurrency(entry.signedDelta, currency)}`;
+                      amountClass = 'text-emerald-400';
+                    } else if (entry.signedDelta < 0) {
+                      amountDisplay = formatCurrency(entry.signedDelta, currency);
+                      amountClass = 'text-rose-400';
+                    }
+
+                    return (
+                      <tr key={entry.id} className="hover:bg-slate-800/30">
+                        <td className="py-2 px-3 font-mono whitespace-nowrap text-slate-300">
+                          {formatDateString(entry.date, lang)}
+                        </td>
+                        <td className="py-2 px-3 whitespace-nowrap">
+                          <div className="flex flex-col items-start gap-1">
+                            <span className="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-bold text-slate-200">
+                              {primaryLabel}
+                            </span>
+                            <span className={`px-1.5 py-0.2 rounded border text-[9px] font-semibold ${badge.className}`}>
+                              {badge.label}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="py-2 px-3 text-slate-300 whitespace-nowrap">
+                          {flowText}
+                        </td>
+                        <td className={`py-2 px-3 text-right font-mono font-bold whitespace-nowrap ${amountClass}`}>
+                          {amountDisplay}
+                        </td>
+                        <td className="py-2 px-3 text-slate-400 max-w-[200px] truncate" title={entry.notes}>
+                          {entry.notes || '—'}
+                        </td>
+                        <td className="py-2 px-3 text-right whitespace-nowrap">
+                          {entry.deletable && entry.eventId ? (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteEvent(entry.eventId!)}
+                              className="p-1 text-slate-500 hover:text-rose-400 rounded hover:bg-rose-950/30 cursor-pointer"
+                              title="Rimuovi evento"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          ) : (
+                            <span
+                              className="text-[10px] text-slate-500 italic"
+                              title="Variazione calcolata dinamicamente dal registro movimenti: modifica o rimuovi il movimento originale per aggiornarla."
+                            >
+                              Da movimento
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             )}
           </div>
+
+          <p className="text-[11px] text-slate-400 flex items-center gap-1.5">
+            <Info className="w-3.5 h-3.5 shrink-0 text-slate-500" />
+            <span>
+              Le righe etichettate come Auto rendimenti, Auto progetto e Ripartizione movimento derivano dinamicamente dai movimenti reali del conto.
+            </span>
+          </p>
         </div>
       </div>
     </ModalPortal>
@@ -1542,6 +1715,21 @@ const ManagePotsModal: React.FC<{
     });
   };
 
+  const handleMovePot = async (potId: string, direction: -1 | 1) => {
+    const currentOrderIds = allEntityPots.map(p => p.id);
+    const idx = currentOrderIds.indexOf(potId);
+    const targetIdx = idx + direction;
+    if (idx === -1 || targetIdx < 0 || targetIdx >= currentOrderIds.length) return;
+    const nextIds = [...currentOrderIds];
+    const [moved] = nextIds.splice(idx, 1);
+    nextIds.splice(targetIdx, 0, moved);
+    const updatedPots = reorderEntityCashPots(db.cashPots || [], entity.id, nextIds);
+    await onSaveDb({
+      ...db,
+      cashPots: updatedPots
+    });
+  };
+
   return (
     <ModalPortal isOpen>
       <div
@@ -1602,15 +1790,22 @@ const ManagePotsModal: React.FC<{
           )}
 
           <div className="space-y-2">
-            <span className="text-[11px] font-mono uppercase font-bold text-slate-400">
-              Comparti configurati ({allEntityPots.length})
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-mono uppercase font-bold text-slate-400">
+                Comparti configurati ({allEntityPots.length})
+              </span>
+              {allEntityPots.length > 1 && (
+                <span className="text-[10px] text-slate-500">
+                  Usa le frecce per riordinare la visualizzazione
+                </span>
+              )}
+            </div>
             {allEntityPots.length === 0 ? (
               <div className="p-6 text-center text-xs text-slate-500 bg-slate-950/50 border border-slate-800 rounded-2xl">
                 Nessun salvadanaio configurato per questa entità.
               </div>
             ) : (
-              allEntityPots.map(pot => {
+              allEntityPots.map((pot, idx) => {
                 const st = summary.pots.find(p => p.pot.id === pot.id);
                 const proj = pot.projectId ? projects.find(p => p.id === pot.projectId) : undefined;
                 return (
@@ -1649,6 +1844,28 @@ const ManagePotsModal: React.FC<{
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0">
+                      {allEntityPots.length > 1 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handleMovePot(pot.id, -1)}
+                            disabled={idx === 0}
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                            title="Sposta prima"
+                          >
+                            <ArrowUp className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleMovePot(pot.id, 1)}
+                            disabled={idx === allEntityPots.length - 1}
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                            title="Sposta dopo"
+                          >
+                            <ArrowDown className="w-3.5 h-3.5" />
+                          </button>
+                        </>
+                      )}
                       <button
                         type="button"
                         onClick={() => handleArchiveToggle(pot.id, !pot.isArchived)}
